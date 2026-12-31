@@ -1,0 +1,664 @@
+diff --git a/1080i/Includes.xml b/1080i/Includes.xml
+index 07db307..e435481 100644
+--- a/1080i/Includes.xml
++++ b/1080i/Includes.xml
+@@ -65,6 +65,7 @@
+     <include file="Includes_MusicOSD.xml"/>
+     <include file="RadioOSD.xml"/>
+     <include file="Includes_OSD.xml"/>
++    <include file="Includes_HadesOSD.xml"/>
+ 
+     <!-- Skin Shortcuts -->
+     <include file="script-skinshortcuts-includes.xml"/>
+diff --git a/1080i/Includes_HadesOSD.xml b/1080i/Includes_HadesOSD.xml
+new file mode 100644
+index 0000000..0834b0d
+--- /dev/null
++++ b/1080i/Includes_HadesOSD.xml
+@@ -0,0 +1,191 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<includes>
++    <!-- Hades playback properties are passive: no polling service, no keymap. -->
++    <expression name="HadesOSDControlsVisible">Window.IsVisible(videoosd) + Player.HasVideo + !String.IsEmpty(Window(Home).Property(hades.play.state)) + !Skin.HasSetting(hades.osd.hide) + !VideoPlayer.HasMenu</expression>
++    <variable name="HadesOSDSignal">
++        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv)">Dolby Vision</value>
++        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),pq)">HDR10</value>
++        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hdr10plus)">HDR10+</value>
++        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hlg)">HLG</value>
++        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
++        <value>$INFO[Window(Home).Property(hades.out.hdrtype)]</value>
++    </variable>
++    <include name="HadesOSDQuickControls">
++        <control type="group">
++            <left>110</left>
++            <top>110</top>
++            <width>1700</width>
++            <height>112</height>
++            <visible>$EXP[HadesOSDControlsVisible]</visible>
++            <animation effect="fade" start="0" end="100" time="150">Visible</animation>
++            <control type="image">
++                <width>1700</width>
++                <height>112</height>
++                <texture border="16">common/rounded-shadow8.png</texture>
++                <colordiffuse>White100</colordiffuse>
++            </control>
++            <control type="label">
++                <left>24</left>
++                <top>10</top>
++                <width>1652</width>
++                <height>36</height>
++                <font>Tiny</font>
++                <textcolor>PanelWhite100</textcolor>
++                <visible>String.IsEqual(Window(Home).Property(hades.play.state),ready)</visible>
++                <label>Hades$INFO[Window(Home).Property(hades.sum.vbadge),  •  ,]$INFO[Window(Home).Property(hades.sum.abadge),  •  ,]$VAR[HadesOSDSignal,  →  ,]$INFO[Window(Home).Property(hades.out.mode),  •  ,]</label>
++            </control>
++            <control type="grouplist" id="28700">
++                <left>20</left>
++                <top>50</top>
++                <width>1660</width>
++                <height>54</height>
++                <orientation>horizontal</orientation>
++                <align>center</align>
++                <itemgap>8</itemgap>
++                <onleft>28700</onleft>
++                <onright>28700</onright>
++                <onup>noop</onup>
++                <ondown condition="Player.PauseEnabled">14</ondown>
++                <ondown condition="!Player.PauseEnabled">15</ondown>
++                <onback>Dialog.Close(videoosd)</onback>
++                <control type="button" id="28701">
++                    <description>Dolby Vision output</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31980</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>PlayerControl(HadesDVOutput)</onclick>
++                </control>
++                <control type="button" id="28702">
++                    <description>Upscaler</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31981</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>PlayerControl(HadesUpscaler)</onclick>
++                </control>
++                <control type="button" id="28703">
++                    <description>Hades player info</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31982</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>ActivateWindow(hadesplayerinfo)</onclick>
++                </control>
++                <control type="button" id="28704">
++                    <description>Analyzer</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31983</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>PlayerControl(HadesScopes)</onclick>
++                </control>
++                <control type="button" id="28705">
++                    <description>Mini information</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31984</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>PlayerControl(HadesMiniLine)</onclick>
++                </control>
++                <control type="button" id="28706">
++                    <description>PPI</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31985</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>RunScript(script.hades.ppi.window)</onclick>
++                    <visible>System.AddonIsEnabled(script.hades.ppi.window) + !Skin.HasSetting(hades.osd.hideppi)</visible>
++                </control>
++                <control type="button" id="28707">
++                    <description>Restore picture</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31986</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>PlayerControl(HadesRestorePicture)</onclick>
++                </control>
++                <control type="button" id="28708">
++                    <description>Switch display</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31987</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>Action(switchdisplay)</onclick>
++                    <visible>System.CanSwitchDisplay</visible>
++                </control>
++                <control type="button" id="28709">
++                    <description>Resend signal</description>
++                    <width>176</width>
++                    <height>52</height>
++                    <font>Tiny</font>
++                    <align>center</align>
++                    <aligny>center</aligny>
++                    <label>31988</label>
++                    <textcolor>PanelWhite100</textcolor>
++                    <texturefocus colordiffuse="PanelWhite30" border="5">common/white.png</texturefocus>
++                    <texturenofocus colordiffuse="PanelWhite12" border="5">common/white.png</texturenofocus>
++                    <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++                    <onclick>Dialog.Close(videoosd)</onclick>
++                    <onclick>Action(resendsignal)</onclick>
++                </control>
++            </control>
++        </control>
++    </include>
++</includes>
+diff --git a/1080i/Includes_OSD.xml b/1080i/Includes_OSD.xml
+index fe8b9f9..c6be94b 100644
+--- a/1080i/Includes_OSD.xml
++++ b/1080i/Includes_OSD.xml
+@@ -1979,7 +1979,13 @@
+             <label/>
+             <altlabel/>
+             <font />
+-            <include>DefOSDUpDown</include>
++            <onup condition="$EXP[HadesOSDControlsVisible]">28701</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + !String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</onup>
++            <ondown condition="String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</ondown>
++            <ondown condition="!String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</ondown>
++            <onup condition="Window.IsVisible(MusicOSD.xml)">9100</onup>
++            <ondown condition="Window.IsVisible(MusicOSD.xml)">9100</ondown>
+             <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/pause.png</texturefocus>
+             <texturenofocus colordiffuse="Dark1">osd/pause.png</texturenofocus>
+             <usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
+@@ -1995,7 +2001,13 @@
+             <height>48</height>
+             <label/>
+             <font />
+-            <include>DefOSDUpDown</include>
++            <onup condition="$EXP[HadesOSDControlsVisible]">28701</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + !String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</onup>
++            <ondown condition="String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</ondown>
++            <ondown condition="!String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</ondown>
++            <onup condition="Window.IsVisible(MusicOSD.xml)">9100</onup>
++            <ondown condition="Window.IsVisible(MusicOSD.xml)">9100</ondown>
+             <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/stop.png</texturefocus>
+             <texturenofocus colordiffuse="Dark1">osd/stop.png</texturenofocus>
+             <onclick>PlayerControl(Stop)</onclick>
+@@ -2148,7 +2160,13 @@
+             <label/>
+             <altlabel/>
+             <font />
+-            <include>DefOSDUpDown</include>
++            <onup condition="$EXP[HadesOSDControlsVisible]">28701</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + !String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</onup>
++            <ondown condition="String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</ondown>
++            <ondown condition="!String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</ondown>
++            <onup condition="Window.IsVisible(MusicOSD.xml)">9100</onup>
++            <ondown condition="Window.IsVisible(MusicOSD.xml)">9100</ondown>
+             <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/pause.png</texturefocus>
+             <texturenofocus colordiffuse="$VAR[OSDPanelWhite30]">osd/pause.png</texturenofocus>
+             <usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
+@@ -2164,7 +2182,13 @@
+             <height>48</height>
+             <label/>
+             <font />
+-            <include>DefOSDUpDown</include>
++            <onup condition="$EXP[HadesOSDControlsVisible]">28701</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</onup>
++            <onup condition="!$EXP[HadesOSDControlsVisible] + !String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</onup>
++            <ondown condition="String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</ondown>
++            <ondown condition="!String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</ondown>
++            <onup condition="Window.IsVisible(MusicOSD.xml)">9100</onup>
++            <ondown condition="Window.IsVisible(MusicOSD.xml)">9100</ondown>
+             <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/stop.png</texturefocus>
+             <texturenofocus colordiffuse="$VAR[OSDPanelWhite30]">osd/stop.png</texturenofocus>
+             <onclick>PlayerControl(Stop)</onclick>
+diff --git a/1080i/SkinSettings.xml b/1080i/SkinSettings.xml
+index 8558bcf..793374f 100644
+--- a/1080i/SkinSettings.xml
++++ b/1080i/SkinSettings.xml
+@@ -1208,6 +1208,22 @@
+                             <onclick condition="Skin.HasSetting(osd.usethemeNewOSD)">Skin.Reset(osd.usethemeNewOSD)</onclick>
+                             <onclick condition="Skin.HasSetting(osd.usethemeNewOSDSide)">Skin.Reset(osd.usethemeNewOSDSide)</onclick>
+                         </control>
++                        <control type="radiobutton" id="29801">
++                            <width>1360</width>
++                            <visible>ControlGroup(9100).HasFocus(9103)</visible>
++                            <include>DefSettingsButtonGradientSkinSettings</include>
++                            <label>31989</label>
++                            <selected>!Skin.HasSetting(hades.osd.hide)</selected>
++                            <onclick>Skin.ToggleSetting(hades.osd.hide)</onclick>
++                        </control>
++                        <control type="radiobutton" id="29802">
++                            <width>1360</width>
++                            <visible>ControlGroup(9100).HasFocus(9103)</visible>
++                            <include>DefSettingsButtonGradientSkinSettings</include>
++                            <label>31990</label>
++                            <selected>!Skin.HasSetting(hades.osd.hideppi)</selected>
++                            <onclick>Skin.ToggleSetting(hades.osd.hideppi)</onclick>
++                        </control>
+                         <control type="button" id="9240" description="Show detailed info on start">
+                             <width>1360</width>
+                             <visible>ControlGroup(9100).HasFocus(9103)</visible>
+diff --git a/1080i/VideoOSD.xml b/1080i/VideoOSD.xml
+index c556f97..23d931b 100644
+--- a/1080i/VideoOSD.xml
++++ b/1080i/VideoOSD.xml
+@@ -16,6 +16,7 @@
+             <include condition="Skin.HasSetting(osd.usethemeNewOSD)">OSD2</include>
+             <include condition="Skin.HasSetting(osd.usethemeNewOSDSide)">OSD3</include>
+         </control>
++        <include>HadesOSDQuickControls</include>
+         <!-- Programme title and episode name occupy independent rows.
+              Keep the EPG description untouched and retain the dialog's existing
+              subtitle layout, without changing the other DialogInfoOverlay users. -->
+diff --git a/HADES.md b/HADES.md
+new file mode 100644
+index 0000000..3c4d851
+--- /dev/null
++++ b/HADES.md
+@@ -0,0 +1,23 @@
++# Arctic: Zephyr ICU – Hades edition
++
++Personal noncommercial adaptation of Arctic: Zephyr ICU 1.0.80+final.
++Upstream: https://git.glaser.icu/ICU83/skin.arctic.zephyr.icu
++Baseline: tag v1.0.80+final (edff7185b46c21748bc414ee335b5d5dcb246e08).
++Original authors: jurialmunkey, beatmasterrs, ICU83. Original CREDITS.md and LICENSE.txt retained.
++This adaptation remains under CC BY-NC-SA 3.0 Unported; no commercial use.
++
++## Hades 3.0.1
++- Open the video OSD. A Hades strip appears above the video, for any of the three ICU OSD styles.
++- From the play/pause or stop icon, press up to enter the strip, left/right to navigate, OK to open a control, down to return. Mouse clicks work as ordinary skin controls.
++- Native actions: DV output, upscaler, player information (including the Hades recommendations / picture settings where available), analyzer, mini info, restore picture, switch display when available, resend signal.
++- PPI opens script.hades.ppi.window only when enabled; it is not required or bundled.
++- Skin settings > OSD: toggle the Hades strip and the optional PPI button.
++- Status shows the settled video/audio formats, reported output format and resolution/refresh rate. No background polling, input interception, or keymap changes.
++
++Reference: https://github.com/hadesdevls/LibreELEC-Hades/blob/main/docs/skins.md
++PPI: https://github.com/frodo19/script.hades.ppi.window
++
++## Install
++Back up the existing skin/profile settings and disable auto-updates for Arctic: Zephyr ICU if using this adaptation. Install the ZIP from Kodi's add-ons menu. The addon ID is deliberately unchanged to preserve the existing shortcuts and settings, so this is a replacement, not a second independently installed skin. A future upstream update can replace the patch. Reinstall the upstream ZIP to return to the original. Required upstream dependencies are unchanged.
++
++Validation: static XML and package checks only; in-device tests of controller focus, PPI, graphics changes and all three skin layouts are still required. No Hades Pad mapping files are included or changed.
+diff --git a/addon.xml b/addon.xml
+index 2b985d9..48f4fdb 100644
+--- a/addon.xml
++++ b/addon.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<addon id="skin.arctic.zephyr.icu" version="1.0.80+final" name="Arctic: Zephyr ICU" provider-name="jurialmunkey, beatmasterrs, ICU83">
++<addon id="skin.arctic.zephyr.icu" version="1.0.80+final.hades.1" name="Arctic: Zephyr ICU – Hades" provider-name="jurialmunkey, beatmasterrs, ICU83">
+     <requires>
+         <import addon="xbmc.gui" version="5.18.0"/>
+         <import addon="script.skinshortcuts" version="3.0.4"/>
+diff --git a/language/resource.language.de_de/strings.po b/language/resource.language.de_de/strings.po
+index f233068..0315adc 100644
+--- a/language/resource.language.de_de/strings.po
++++ b/language/resource.language.de_de/strings.po
+@@ -3032,3 +3032,47 @@ msgstr "Wetterwarnungen werden aktualisiert …"
+ msgctxt "#31835"
+ msgid "Weather warnings unavailable"
+ msgstr "Wetterwarnungen nicht verfügbar"
++
++msgctxt "#31980"
++msgid "DV output"
++msgstr "DV-Ausgabe"
++
++msgctxt "#31981"
++msgid "Upscaler"
++msgstr "Upscaler"
++
++msgctxt "#31982"
++msgid "Player info"
++msgstr "Player-Info"
++
++msgctxt "#31983"
++msgid "Analyzer"
++msgstr "Analyse"
++
++msgctxt "#31984"
++msgid "Mini info"
++msgstr "Mini-Info"
++
++msgctxt "#31985"
++msgid "PPI"
++msgstr "PPI"
++
++msgctxt "#31986"
++msgid "Restore"
++msgstr "Zurücksetzen"
++
++msgctxt "#31987"
++msgid "Display"
++msgstr "Anzeige"
++
++msgctxt "#31988"
++msgid "Resend signal"
++msgstr "Signal erneut"
++
++msgctxt "#31989"
++msgid "Show Hades controls in video OSD"
++msgstr "Hades-Leiste im Video-OSD anzeigen"
++
++msgctxt "#31990"
++msgid "Show optional Hades PPI button"
++msgstr "Optionale Hades-PPI-Taste anzeigen"
+diff --git a/language/resource.language.en_au/strings.po b/language/resource.language.en_au/strings.po
+index 7c193cf..4d11558 100644
+--- a/language/resource.language.en_au/strings.po
++++ b/language/resource.language.en_au/strings.po
+@@ -2708,3 +2708,47 @@ msgstr ""
+ msgctxt "#31775"
+ msgid "Gusts"
+ msgstr "Gusts"
++
++msgctxt "#31980"
++msgid "DV output"
++msgstr "DV output"
++
++msgctxt "#31981"
++msgid "Upscaler"
++msgstr "Upscaler"
++
++msgctxt "#31982"
++msgid "Player info"
++msgstr "Player info"
++
++msgctxt "#31983"
++msgid "Analyzer"
++msgstr "Analyzer"
++
++msgctxt "#31984"
++msgid "Mini info"
++msgstr "Mini info"
++
++msgctxt "#31985"
++msgid "PPI"
++msgstr "PPI"
++
++msgctxt "#31986"
++msgid "Restore"
++msgstr "Restore"
++
++msgctxt "#31987"
++msgid "Display"
++msgstr "Display"
++
++msgctxt "#31988"
++msgid "Resend signal"
++msgstr "Resend signal"
++
++msgctxt "#31989"
++msgid "Show Hades controls in video OSD"
++msgstr "Show Hades controls in video OSD"
++
++msgctxt "#31990"
++msgid "Show optional Hades PPI button"
++msgstr "Show optional Hades PPI button"
+diff --git a/language/resource.language.en_gb/strings.po b/language/resource.language.en_gb/strings.po
+index ee6f989..f3a97bd 100644
+--- a/language/resource.language.en_gb/strings.po
++++ b/language/resource.language.en_gb/strings.po
+@@ -2985,3 +2985,47 @@ msgstr "Updating weather warnings…"
+ msgctxt "#31835"
+ msgid "Weather warnings unavailable"
+ msgstr "Weather warnings unavailable"
++
++msgctxt "#31980"
++msgid "DV output"
++msgstr "DV output"
++
++msgctxt "#31981"
++msgid "Upscaler"
++msgstr "Upscaler"
++
++msgctxt "#31982"
++msgid "Player info"
++msgstr "Player info"
++
++msgctxt "#31983"
++msgid "Analyzer"
++msgstr "Analyzer"
++
++msgctxt "#31984"
++msgid "Mini info"
++msgstr "Mini info"
++
++msgctxt "#31985"
++msgid "PPI"
++msgstr "PPI"
++
++msgctxt "#31986"
++msgid "Restore"
++msgstr "Restore"
++
++msgctxt "#31987"
++msgid "Display"
++msgstr "Display"
++
++msgctxt "#31988"
++msgid "Resend signal"
++msgstr "Resend signal"
++
++msgctxt "#31989"
++msgid "Show Hades controls in video OSD"
++msgstr "Show Hades controls in video OSD"
++
++msgctxt "#31990"
++msgid "Show optional Hades PPI button"
++msgstr "Show optional Hades PPI button"
+diff --git a/language/resource.language.en_nz/strings.po b/language/resource.language.en_nz/strings.po
+index dd449fa..71d49c2 100644
+--- a/language/resource.language.en_nz/strings.po
++++ b/language/resource.language.en_nz/strings.po
+@@ -2704,3 +2704,47 @@ msgstr ""
+ msgctxt "#31775"
+ msgid "Gusts"
+ msgstr "Gusts"
++
++msgctxt "#31980"
++msgid "DV output"
++msgstr "DV output"
++
++msgctxt "#31981"
++msgid "Upscaler"
++msgstr "Upscaler"
++
++msgctxt "#31982"
++msgid "Player info"
++msgstr "Player info"
++
++msgctxt "#31983"
++msgid "Analyzer"
++msgstr "Analyzer"
++
++msgctxt "#31984"
++msgid "Mini info"
++msgstr "Mini info"
++
++msgctxt "#31985"
++msgid "PPI"
++msgstr "PPI"
++
++msgctxt "#31986"
++msgid "Restore"
++msgstr "Restore"
++
++msgctxt "#31987"
++msgid "Display"
++msgstr "Display"
++
++msgctxt "#31988"
++msgid "Resend signal"
++msgstr "Resend signal"
++
++msgctxt "#31989"
++msgid "Show Hades controls in video OSD"
++msgstr "Show Hades controls in video OSD"
++
++msgctxt "#31990"
++msgid "Show optional Hades PPI button"
++msgstr "Show optional Hades PPI button"
+diff --git a/language/resource.language.en_us/strings.po b/language/resource.language.en_us/strings.po
+index 33a2947..6c20d67 100644
+--- a/language/resource.language.en_us/strings.po
++++ b/language/resource.language.en_us/strings.po
+@@ -2748,3 +2748,47 @@ msgstr "Updating weather warnings…"
+ msgctxt "#31835"
+ msgid "Weather warnings unavailable"
+ msgstr "Weather warnings unavailable"
++
++msgctxt "#31980"
++msgid "DV output"
++msgstr "DV output"
++
++msgctxt "#31981"
++msgid "Upscaler"
++msgstr "Upscaler"
++
++msgctxt "#31982"
++msgid "Player info"
++msgstr "Player info"
++
++msgctxt "#31983"
++msgid "Analyzer"
++msgstr "Analyzer"
++
++msgctxt "#31984"
++msgid "Mini info"
++msgstr "Mini info"
++
++msgctxt "#31985"
++msgid "PPI"
++msgstr "PPI"
++
++msgctxt "#31986"
++msgid "Restore"
++msgstr "Restore"
++
++msgctxt "#31987"
++msgid "Display"
++msgstr "Display"
++
++msgctxt "#31988"
++msgid "Resend signal"
++msgstr "Resend signal"
++
++msgctxt "#31989"
++msgid "Show Hades controls in video OSD"
++msgstr "Show Hades controls in video OSD"
++
++msgctxt "#31990"
++msgid "Show optional Hades PPI button"
++msgstr "Show optional Hades PPI button"
+diff --git a/language/resource.language.pl_pl/strings.po b/language/resource.language.pl_pl/strings.po
+index 270ce7c..44bc429 100644
+--- a/language/resource.language.pl_pl/strings.po
++++ b/language/resource.language.pl_pl/strings.po
+@@ -2712,3 +2712,47 @@ msgstr ""
+ msgctxt "#31740"
+ msgid "Skin playlists"
+ msgstr ""
++
++msgctxt "#31980"
++msgid "DV output"
++msgstr "Wyjście DV"
++
++msgctxt "#31981"
++msgid "Upscaler"
++msgstr "Skalowanie"
++
++msgctxt "#31982"
++msgid "Player info"
++msgstr "Informacje"
++
++msgctxt "#31983"
++msgid "Analyzer"
++msgstr "Analizator"
++
++msgctxt "#31984"
++msgid "Mini info"
++msgstr "Mini-info"
++
++msgctxt "#31985"
++msgid "PPI"
++msgstr "PPI"
++
++msgctxt "#31986"
++msgid "Restore"
++msgstr "Przywróć"
++
++msgctxt "#31987"
++msgid "Display"
++msgstr "Ekran"
++
++msgctxt "#31988"
++msgid "Resend signal"
++msgstr "Ponów sygnał"
++
++msgctxt "#31989"
++msgid "Show Hades controls in video OSD"
++msgstr "Pokaż pasek Hades w OSD filmu"
++
++msgctxt "#31990"
++msgid "Show optional Hades PPI button"
++msgstr "Pokaż opcjonalny przycisk Hades PPI"

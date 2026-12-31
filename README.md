@@ -20,3 +20,27 @@ Repo przechowuje poprawki źródłowe, nie kompletne archiwa instalacyjne ani gr
 - Natywne API: https://github.com/hadesdevls/LibreELEC-Hades/blob/main/docs/skins.md
 
 Wersje nieoficjalne. Testy statyczne ukończone; testy na działającym Hadesie nadal wymagane.
+
+## Budowanie
+
+Wymaga Python 3 i Git. Pobierz oryginalne wersje skór (Aeon z dostarczonego archiwum), a następnie uruchom:
+
+```bash
+python build.py build icu /path/to/icu-source.zip
+python build.py build martian /path/to/martian-source.zip
+python build.py build aeon /path/to/skin.aeonmq9.piers.mod-1.4.5.zip
+```
+
+Skrypt sprawdza identyfikator i wersję bazową oraz poprawność zastosowania patcha. Oryginalne zasoby i licencje zachowuje w paczce lokalnej. Nie pobiera ani nie uruchamia skryptów źródłowych.
+
+## Repozytorium dodatków Kodi
+
+Po zbudowaniu ZIP-ów przygotuj pusty katalog do publikacji. Podaj rzeczywisty adres HTTP(S) serwera, z którego Kodi będzie pobierał dodatki:
+
+```bash
+python build.py repository dist/*.zip --out webrepo --base-url https://YOUR-HOST/path/
+```
+
+Generator tworzy addons.xml, addons.xml.md5, katalogi z paczkami o nazwach zgodnych z addon.xml oraz repository.hades/repository.hades-1.0.0.zip. Opublikuj zawartość webrepo na swoim serwerze i zainstaluj ZIP repository.hades w Kodi. Sama instalacja tego ZIP bez dostępnego serwera nie wystarczy. Repo nie zmienia widoczności GitHub ani nie uruchamia automatyzacji z prawem zapisu.
+
+Na Hadesie nadal trzeba potwierdzić działanie OSD, nawigację oraz funkcje grafiki. Instalatory utrzymują oryginalne ID, więc nie instaluj ich równocześnie z pierwotną wersją tej samej skóry; wyłącz automatyczną aktualizację z oryginalnego repozytorium.
