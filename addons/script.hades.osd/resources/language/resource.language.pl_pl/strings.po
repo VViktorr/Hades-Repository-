@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "#32000"
+msgid "Hades OSD"
+msgstr "Hades OSD"
+
+msgctxt "#32001"
+msgid "Automatic display"
+msgstr "Automatyczne wyświetlanie"
+
+msgctxt "#32002"
+msgid "Notification duration (seconds)"
+msgstr "Czas informacji (sekundy)"
+
+msgctxt "#32003"
+msgid "Panel position"
+msgstr "Położenie panelu"
+
+msgctxt "#32004"
+msgid "Show PPI"
+msgstr "Pokaż PPI"
+
+msgctxt "#32005"
+msgid "Show display switch"
+msgstr "Pokaż zmianę ekranu"
+
+msgctxt "#32010"
+msgid "Dolby Vision"
+msgstr "Dolby Vision"
+
+msgctxt "#32011"
+msgid "Upscaler"
+msgstr "Skalowanie"
+
+msgctxt "#32012"
+msgid "Picture"
+msgstr "Obraz"
+
+msgctxt "#32013"
+msgid "Analyzer"
+msgstr "Analizator"
+
+msgctxt "#32014"
+msgid "Player info"
+msgstr "Informacje"
+
+msgctxt "#32015"
+msgid "Mini info"
+msgstr "Mini-info"
+
+msgctxt "#32016"
+msgid "PPI"
+msgstr "PPI"
+
+msgctxt "#32017"
+msgid "Audio"
+msgstr "Dźwięk"
+
+msgctxt "#32018"
+msgid "Display"
+msgstr "Ekran"
+
+msgctxt "#32019"
+msgid "Resend signal"
+msgstr "Ponów sygnał"
+
+msgctxt "#32020"
+msgid "Restore picture"
+msgstr "Przywróć obraz"
+
+msgctxt "#32021"
+msgid "Close"
+msgstr "Zamknij"
+
+msgctxt "#32022"
+msgid "Start a video in Hades first."
+msgstr "Najpierw uruchom film w Hadesie."
+
+msgctxt "#32023"
+msgid "Restore the picture settings?"
+msgstr "Przywrócić ustawienia obrazu?"
+
+msgctxt "#32024"
+msgid "HADES  •  VIDEO CONTROLS"
+msgstr "HADES  •  STEROWANIE FILMEM"
+
+msgctxt "#32025"
+msgid "Waiting for playback information"
+msgstr "Oczekiwanie na informacje o filmie"
+
+msgctxt "#32026"
+msgid "Open Hades Universal OSD for controls"
+msgstr "Otwórz dodatek Hades Universal OSD"
+
+msgctxt "#32006"
+msgid "Configure optional Y / F9 shortcut"
+msgstr "Konfiguruj opcjonalny skrót Y / F9"
+

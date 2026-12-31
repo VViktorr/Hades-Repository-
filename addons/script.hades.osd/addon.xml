@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.hades.osd" name="Hades Universal OSD" version="1.0.0" provider-name="Hades Local">
+  <requires><import addon="xbmc.python" version="3.0.0"/></requires>
+  <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pl_PL">Uniwersalne menu filmu dla LibreELEC Hades</summary>
+    <summary lang="en_GB">Universal Hades playback menu</summary>
+    <description lang="pl_PL">Automatyczna informacja OSD bez przejmowania fokusu i niezależny panel funkcji Hades. Opcjonalne automatyczne otwieranie panelu; brak instalacji mapowań pada.</description>
+    <description lang="en_GB">Focus-safe automatic playback notification and independent Hades controls. Optional automatic interactive panel; no controller keymap changes.</description>
+    <platform>all</platform>
+  </extension>
+</addon>

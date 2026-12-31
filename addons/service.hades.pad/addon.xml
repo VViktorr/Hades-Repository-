@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.hades.pad" name="Hades Pad" version="2.3.6" provider-name="Hades Local">
+  <requires><import addon="xbmc.python" version="3.0.0"/></requires>
+  <extension point="xbmc.python.script" library="panel.py"><provides>executable</provides></extension>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pl_PL">Rozszerzenie natywnej obsługi kontrolera Kodi</summary>
+    <description lang="pl_PL">Trzy tryby: Hades Pad, Kodi natywny i OFF. Konfigurowalna nakładka odtwarzania filmu, bez ingerencji w fizyczne mapowanie kontrolera ani menu wyłączania. Oryginalny konfigurator Kodi dostępny na żądanie.</description>
+    <summary lang="en_GB">Native Kodi controller playback overlay</summary>
+    <description lang="en_GB">Optional playback actions, without input grabbing or changes to hardware mappings. Includes safe profile switching and manual access to the native controller configuration.</description>
+    <platform>linux</platform>
+  </extension>
+</addon>

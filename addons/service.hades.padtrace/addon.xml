@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.hades.padtrace" name="Hades Pad Trace" version="1.0.2" provider-name="Hades diagnostics">
+  <requires><import addon="xbmc.python" version="3.0.0"/></requires>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.python.script" library="export.py"><provides>executable</provides></extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pl_PL">Pasywna diagnostyka kontrolera i Kodi</summary>
+    <description lang="pl_PL">Stan rejestratora, ręczny start testu i eksport ZIP. Nie przechwytuje urządzeń i nie zmienia mapowania.</description>
+    <platform>linux</platform>
+  </extension>
+</addon>

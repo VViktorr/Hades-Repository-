@@ -1,4 +1,4 @@
-# Hades Repository – Kodi skins
+# Hades Repository – dodatki i skóry Kodi
 
 Wspólne repozytorium prywatnych integracji dla LibreELEC Hades 3.0.1 / Kodi 22.
 
@@ -10,7 +10,7 @@ Wspólne repozytorium prywatnych integracji dla LibreELEC Hades 3.0.1 / Kodi 22.
 
 Wszystkie trzy poprawki dodają natywny pasek Hades w OSD: Dolby Vision, skalowanie, informacje, analizator, mini-info, opcjonalne PPI, przywracanie obrazu, przełączanie ekranu i ponawianie sygnału. Nie zmieniają mapowania pada i zachowują identyfikatory oraz zależności oryginalnych skór.
 
-Repo przechowuje poprawki źródłowe, nie kompletne archiwa instalacyjne ani grafiki i muzykę. Pełne paczki zostały przygotowane oddzielnie. Aby skonfigurować instalację z Internetu w Kodi, trzeba opublikować gotowe ZIP-y na dostępnym serwerze oraz wygenerować indeks. To prywatne repo GitHub nie jest jeszcze aktywnym repozytorium dodatków Kodi.
+Repo przechowuje poprawki źródłowe skór, nie kompletne archiwa skór ani ich grafiki i muzykę. Dodatki Hades i mały instalator repozytorium są dostępne jako ZIP. Pełne paczki zostały przygotowane oddzielnie. Aby skonfigurować instalację z Internetu w Kodi, trzeba opublikować gotowe ZIP-y na dostępnym serwerze oraz wygenerować indeks. GitHub pozostaje prywatny. Dostępny jest osobny instalator offline.
 
 ## Licencje i pochodzenie
 
@@ -44,3 +44,13 @@ python build.py repository dist/*.zip --out webrepo --base-url https://YOUR-HOST
 Generator tworzy addons.xml, addons.xml.md5, katalogi z paczkami o nazwach zgodnych z addon.xml oraz repository.hades/repository.hades-1.0.0.zip. Opublikuj zawartość webrepo na swoim serwerze i zainstaluj ZIP repository.hades w Kodi. Sama instalacja tego ZIP bez dostępnego serwera nie wystarczy. Repo nie zmienia widoczności GitHub ani nie uruchamia automatyzacji z prawem zapisu.
 
 Na Hadesie nadal trzeba potwierdzić działanie OSD, nawigację oraz funkcje grafiki. Instalatory utrzymują oryginalne ID, więc nie instaluj ich równocześnie z pierwotną wersją tej samej skóry; wyłącz automatyczną aktualizację z oryginalnego repozytorium.
+
+## Hades Repository 1.1.0 – instalacja offline
+
+Zainstaluj `repository/repository.hades-1.1.0.zip` przez Kodi → Dodatki → Zainstaluj z pliku ZIP, następnie z repozytorium Hades Repository (offline). Zawiera Hades Universal OSD 1.0.0, Hades Pad 2.3.6 oraz Hades Pad Trace 1.0.2. Pełny wariant zawiera także trzy zmodyfikowane skóry, zbudowane lokalnie z oryginalnych plików. Wybierz tylko jeden wariant.
+
+```bash
+python build_local_repository.py repository.hades-1.1.0-full.zip packages/*.zip /path/to/icu-hades.zip /path/to/martian-hades.zip /path/to/aeon-hades.zip
+```
+
+Universal OSD domyślnie pokazuje powiadomienie przy otwarciu standardowego VideoOSD bez zabierania fokusu. W ustawieniach dodatku można włączyć automatyczny pełny panel (modalny, przejmuje fokus do zamknięcia) albo otwierać go ręcznie. Opcjonalny skrót Y/F9 w VideoOSD wymaga zgody, może zastąpić istniejące domyślne mapowanie i można go usunąć. Nie ma automatycznych zmian mapowań. Ze skórami z własnymi przełącznikami Hades zalecane jest wyłączenie automatycznego panelu, by uniknąć dublowania. PPI jest opcjonalną integracją z osobno zainstalowanym dodatkiem. Brak automatycznej aktualizacji online. Wymagane testy na urządzeniu Hades.
