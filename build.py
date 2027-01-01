@@ -14,8 +14,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 SKINS = {
-    "icu": ("skin.arctic.zephyr.icu", "1.0.80+final", "1.0.80+final.hades.2", "arctic-icu.patch"),
-    "martian": ("skin.arctic.zephyr.martian", "4.1.13", "4.1.13+hades.2", "arctic-martian.patch"),
+    "icu": ("skin.arctic.zephyr.icu", "1.0.80+final", "1.0.80+final.hades.3", "arctic-icu.patch"),
+    "martian": ("skin.arctic.zephyr.martian", "4.1.13", "4.1.13+hades.3", "arctic-martian.patch"),
     "aeon": ("skin.aeonmq9.piers.mod", "1.4.5", "1.4.5+hades.2", "aeon-mq9.patch"),
 }
 
@@ -49,6 +49,10 @@ def package(variant, archive, out):
         patchfile = HERE / "patches" / patch
         subprocess.run(["git", "apply", "--check", str(patchfile)], cwd=root, check=True)
         subprocess.run(["git", "apply", str(patchfile)], cwd=root, check=True)
+        if variant in ("icu", "martian"):
+            compat = HERE / "patches" / f"arctic-{variant}-skininfo.patch"
+            subprocess.run(["git", "apply", "--check", str(compat)], cwd=root, check=True)
+            subprocess.run(["git", "apply", str(compat)], cwd=root, check=True)
         addon = ET.parse(root / "addon.xml").getroot()
         if (addon.get("id"), addon.get("version")) != (aid, version):
             raise ValueError("Unexpected addon metadata after patch")
