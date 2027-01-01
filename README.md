@@ -14,12 +14,12 @@ One native Hades control is at the right end of the video OSD. Arctic standard a
 
 Hades Native OSD 1.2.1 updates the exact existing .2/.3 and original skin OSD files while video is stopped, with backup and restore, without downloading the full skin again. Start from Programs and select Install or update menu; reload the skin. Matching XML is supported even when the skin version differs. Unknown XML is refused only for installation. While video plays, RunScript(script.hades.osd,menu) or a direct add-on launch opens the universal feature menu without any adapter. New full private skin ZIPs require 1.2.1. The original PPI Window remains unchanged.
 
-## Hades Repository 1.3.6 online (HTTPS)
+## Hades Repository 1.3.7 online (HTTPS)
 
-Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.6.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
+Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.7.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
 
 The repository index, addon archives and SHA-256 sidecars are served directly from the public GitHub raw endpoint.
-The index contains 43 add-ons (all previous dependencies and Hades utilities) plus the repository itself, for a total of 44.
+The index contains 44 add-ons (all previous dependencies and Hades utilities) plus the repository itself, for a total of 45.
 The three full modified skin ZIPs remain available privately; install them separately. Their dependencies are available online. Install Hades – Aeon MQ9 Dependencies 1.1.0 from the repository to resolve all required Aeon add-ons, including Artwork Helper 0.9.2, Skin Helper Service and Native OSD, in one Kodi transaction. The platform-specific Pillow (script.module.pil) is supplied by Kodi/Hades and is not redistributed.
 Aeon MQ9 Hades source patch and build instructions: https://github.com/VViktorr/AeonMq9-Hades.
 The Arctic adaptations remain in the project patches. No original soundtrack audio is published publicly.
@@ -33,6 +33,16 @@ Hades PPI Window remains the unmodified author's v1.5.0 release.
 - Aeon MQ9 .5: Metadata Editor 3.0.3 replaces Library Editor in the context menu and both video info layouts, using explicit DBID and DBType. Disc Art Maker minimum 1.5.3, Skin Helper Service 1.30.2 and metadatautils 1.30.7 (TV show ratings fixes). The optional in-place installer requires the verified Native OSD 1.2.1 files; explicitly confirms changes, saves rollback, and requires Kodi restart. The legacy Library Editor remains in the repository for older skins. Skin Info Service is not a drop-in replacement for the 2800+ legacy properties; Artwork Helper is still needed for multiimage routes. No forced migration of these helpers.
 
 Kodi can check the public repository for new versions. The current downloadable dependencies are indexed with SHA-256. Installation and controller behavior on actual Hades hardware remain untested.
+
+## Aeon MQ9 automatic offline setup 1.0.0
+
+New Program add-on: **Hades – Aeon MQ9 Dependency Setup** (script.hades.aeon.setup). It requires only Kodi Python to install, and contains 29 validated dependency ZIPs: no GitHub connection is needed while executing it. Switch away from Aeon, stop playback, launch the program, confirm, restart Kodi. It stages missing/outdated user addons, retains newer versions and userdata, preserves previous files in a backup, then enables installed add-ons via Kodi JSON-RPC after restart. System Pillow and Kodi APIs must already be present and compatible; no fake system modules or direct database changes. If an old dependency installer cannot resolve Disc Art Maker, use this setup instead. The old 1.1.0 migration program remains available for older Aeon versions.
+
+The private **Full Setup** includes Aeon MQ9 Hades .6 and all 29 dependencies. It has a distinct add-on ID so the smaller online update cannot replace its payload. The complete skin archive is not published because it contains upstream third-party assets. Rebuild the private package with your authorized .5 skin ZIP:
+
+    python aeon-setup/build_setup.py --online online --out dist --skin /path/to/skin.aeonmq9.piers.mod-1.4.5+hades.5.zip
+
+Tests validate dependency graphs, version comparisons, archive hashes, unsafe paths and rollback. Real Kodi UI/startup behavior still requires a Hades hardware test.
 
 ## Building
 
