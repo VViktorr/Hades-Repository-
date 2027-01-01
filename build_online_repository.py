@@ -3,7 +3,7 @@ from pathlib import Path, PurePosixPath
 import argparse, hashlib, re, shutil, zipfile, xml.etree.ElementTree as ET
 
 ID = "repository.hades"
-VERSION = "1.3.3"
+VERSION = "1.3.4"
 BASE = "https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/"
 
 def checksum(path):

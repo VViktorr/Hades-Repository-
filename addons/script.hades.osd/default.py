@@ -19,6 +19,9 @@ LEGACY=b'''<?xml version="1.0" encoding="UTF-8"?>
 '''
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='auto': return  # Ignore legacy service invocation during upgrade.
+    if len(sys.argv)>1 and sys.argv[1]=='menu':
+        from menu import run
+        run(); return
     dialog=xbmcgui.Dialog()
     if xbmc.Player().isPlaying():
         dialog.ok(TITLE,'Zatrzymaj odtwarzanie przed zmianą skóry. / Stop playback before editing the skin.')
@@ -27,7 +30,7 @@ def main():
     own=Path(xbmcvfs.translatePath(a.getAddonInfo('path')))
     profile=Path(xbmcvfs.translatePath(a.getAddonInfo('profile')))
     sid=xbmc.getSkinDir()
-    options=['Dodaj przycisk Hades / Install button','Przywróć oryginalną skórę / Restore','Usuń stary skrót Y/F9 (tylko własny) / Remove old shortcut']
+    options=['Zainstaluj lub zaktualizuj menu Hades / Install or update menu','Przywróć oryginalną skórę / Restore','Usuń stary skrót Y/F9 (tylko własny) / Remove old shortcut']
     choice=dialog.select(TITLE,options)
     if choice<0: return
     try:
@@ -49,15 +52,25 @@ def main():
         home=Path(xbmcvfs.translatePath('special://home/addons')).resolve()
         if root.parent!=home:
             raise ValueError('Only writable user-installed skins are supported; system skins are untouched.')
-        backup=profile/(sid+'.json')
+        backup=profile/(sid+'.menu-1.2.json')
+        legacy_backup=profile/(sid+'.json')
         if choice==1:
+            if not backup.is_file(): backup=legacy_backup
             if not backup.is_file(): raise ValueError('No backup for this skin.')
             if not dialog.yesno(TITLE,'Przywrócić oryginalne pliki tej skóry? / Restore original files?'): return
             restore(root,backup)
         else:
-            if skin.getAddonInfo('version')!=adapter['version']:
-                raise ValueError('Unsupported version. Use the Hades .2 skin ZIP or a supported upstream version.')
-            plan(root,adapter)
+            from native_patch import digest, read, safe_path
+            version=skin.getAddonInfo('version')
+            candidates=adapter if isinstance(adapter,list) else [adapter]
+            if any(all(digest(read(safe_path(root,p)))==v['after'] for p,v in candidate['files'].items()) for candidate in candidates):
+                dialog.ok(TITLE,'Nowe menu Hades jest już zainstalowane. / New Hades menu is already installed.'); return
+            for candidate in candidates:
+                if candidate['version']!=version: continue
+                try: plan(root,candidate)
+                except ValueError: continue
+                adapter=candidate; break
+            else: raise ValueError('Unsupported skin version or modified OSD. Use a verified Hades ZIP.')
             if not dialog.yesno(TITLE,'Dodać natywny przycisk do OSD tej skóry? Zostanie utworzona kopia zapasowa. / Install native OSD button with backup?'): return
             if xbmc.Player().isPlaying(): raise ValueError('Stop playback first.')
             apply(root,adapter,backup)

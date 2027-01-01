@@ -2,25 +2,21 @@
 
 Public HTTPS distribution repository for Hades 3.0.1 / Kodi 22.
 
-## Native OSD (.hades.2 / .hades.3)
+## Native OSD menu (January 1, 2027)
 
-The previous separate strip has been removed. The Hades button is part of the existing native OSD grouplist and uses that skin's own focus navigation. It opens the native Hades player information (which contains the available Hades settings and controls). Aeon also has a native DV output button when Player.Process(videodvoutputchoice) is nonempty. Both Arctic skins have one compact H button in each OSD variant (normal/new short/new wide/side). Their audio and video label widths shrink by 24 pixels each to fit; the side list spacing is reduced. Aeon's right group spacing is reduced to accommodate two buttons. No custom overlay, service, polling or new keymaps.
+One native Hades control is at the right end of the video OSD. Arctic text layouts use their native font and focus style; side layouts and Aeon use their native monochrome icon style. It opens a standard selection dialog, with Hades player information, statistics, picture settings, scopes, mini line, QR sharing, optional PPI Window, and detected 3.1 film/episode features. No extra keymaps or background service.
 
 | Skin | Upstream | Hades |
 | --- | --- | --- |
-| Arctic Zephyr ICU | 1.0.80+final | 1.0.80+final.hades.3 |
-| Arctic Zephyr Martian | 4.1.13 | 4.1.13+hades.3 |
-| Aeon MQ9 Piers Mod | 1.4.5 | 1.4.5+hades.2 |
+| Arctic Zephyr ICU | 1.0.80+final | 1.0.80+final.hades.4 |
+| Arctic Zephyr Martian | 4.1.13 | 4.1.13+hades.4 |
+| Aeon MQ9 Piers Mod | 1.4.5 | 1.4.5+hades.3 |
 
-The Hades source/API reference: https://github.com/hadesdevls/LibreELEC-Hades/blob/main/docs/skins.md
+Hades Native OSD 1.2.0 updates the exact existing .2/.3 and original skin OSD files while video is stopped, with backup and restore, without downloading the full skin again. Start from Programs and select Install or update menu; reload the skin. Modified or unknown XML is refused. New full private skin ZIPs require 1.2.0. The original PPI Window remains unchanged.
 
-## Hades Native OSD Installer 1.1.0
+## Hades Repository 1.3.4 online (HTTPS)
 
-Replaces Hades Universal OSD 1.0.0. This program add-on installs native controls into the original three verified skin versions, on explicit confirmation, with a byte-for-byte backup and restore. Kodi Python has no supported generic injection into arbitrary existing skin OSD. Unknown or modified file hashes, old Hades .1 builds and system/read-only skins are refused. Install the new skin ZIP to update .1. Already patched .2 and .3 skins do not need the installer. Restart Kodi after updating the old add-on; if its optional Y/F9 mapping was installed, the installer contains an explicit cleanup option for its exact legacy file only.
-
-## Hades Repository 1.3.3 online (HTTPS)
-
-Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.3.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
+Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.4.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
 
 The repository index, addon archives and SHA-256 sidecars are served directly from the public GitHub raw endpoint.
 The index contains 41 add-ons (all previous dependencies and Hades utilities) plus the repository itself, for a total of 42.
@@ -51,7 +47,7 @@ Use Python 3 and Git. Supply the original archives (no upstream music is publish
 
 Publish the generated online-new contents to online/ atomically; bump the version in the builder when changing the repository installer manifest. Review redistribution rights before adding new public packages.
 
-Patches contain only the XML/metadata changes and original generated small icons. The Arctic .3 compatibility patches apply after the previous OSD patches; build_native.py remains the OSD-only generator for .2. Keep upstream licenses/credits. To regenerate adapters with build_native.py place pristine unpacked skin directories in skins/icu, skins/martian, skins/aeon. Requires Pillow. It creates local integration fixtures; run python -m unittest discover -s tests -v. Tests check exact patch application, restore, refusal of modified files and presence of native buttons. Real Hades/pad rendering and repository install must still be verified.
+Patches contain only the XML/metadata changes and original generated small icons. The Arctic .3 compatibility patches apply after the previous OSD patches, then the new menu patches apply; build_native.py remains the OSD-only generator for .2. Keep upstream licenses/credits. To regenerate adapters with build_native.py place pristine unpacked skin directories in skins/icu, skins/martian, skins/aeon. Requires Pillow. It creates local integration fixtures; run python -m unittest discover -s tests -v. Tests check exact patch application, restore, refusal of modified files and presence of native buttons. Real Hades/pad rendering and repository install must still be verified.
 
 ## Sources and licenses
 

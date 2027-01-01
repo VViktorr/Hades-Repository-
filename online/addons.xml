@@ -1,5 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addons><addon id="plugin.video.themoviedb.helper" version="6.22.9" name="TMDb Helper" provider-name="jurialmunkey">
+<addons><addon id="script.hades.osd" name="Hades Native OSD" version="1.2.0" provider-name="Hades Local">
+  <requires><import addon="xbmc.python" version="3.0.0" /></requires>
+  <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pl_PL">Natywne menu funkcji Hades w OSD</summary>
+    <summary lang="en_GB">Native Hades OSD function menu</summary>
+    <description lang="pl_PL">Dodaje przycisk do istniejącego OSD obsługiwanej skóry, po potwierdzeniu i z kopią zapasową. Bez usługi w tle, nakładek i mapowań pada.</description>
+    <description lang="en_GB">Adds native OSD buttons to supported skin versions, with confirmation and rollback. No background service, overlays or controller interception.</description>
+    <platform>all</platform>
+  </extension>
+</addon><addon id="plugin.video.themoviedb.helper" version="6.22.9" name="TMDb Helper" provider-name="jurialmunkey">
 <requires>
   <import addon="xbmc.python" version="3.0.1" />
   <import addon="script.module.requests" version="2.9.1" />
@@ -268,16 +278,6 @@ v0.8.0 (2017-11-08)
     <assets>
     	<icon>resources/media/icon.png</icon>
     </assets>
-  </extension>
-</addon><addon id="script.hades.osd" name="Hades Native OSD Installer" version="1.1.0" provider-name="Hades Local">
-  <requires><import addon="xbmc.python" version="3.0.0" /></requires>
-  <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
-  <extension point="xbmc.addon.metadata">
-    <summary lang="pl_PL">Instalator natywnego przycisku Hades w OSD</summary>
-    <summary lang="en_GB">Native Hades OSD button installer</summary>
-    <description lang="pl_PL">Dodaje przycisk do istniejącego OSD obsługiwanej skóry, po potwierdzeniu i z kopią zapasową. Bez usługi w tle, nakładek i mapowań pada.</description>
-    <description lang="en_GB">Adds native OSD buttons to supported skin versions, with confirmation and rollback. No background service, overlays or controller interception.</description>
-    <platform>all</platform>
   </extension>
 </addon><addon id="script.hades.ppi.window" name="Hades PPI window" version="1.5.0" provider-name="Frodo19">
   <requires>
@@ -1004,4 +1004,4 @@ FIX
     <description lang="pl_PL">Stan rejestratora, ręczny start testu i eksport ZIP. Nie przechwytuje urządzeń i nie zmienia mapowania.</description>
     <platform>linux</platform>
   </extension>
-</addon><addon id="repository.hades" name="Hades Repository" version="1.3.3" provider-name="Hades community adaptation"><extension point="xbmc.addon.repository" name="Hades Repository"><dir><info compressed="false">https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/addons.xml</info><checksum verify="sha256">https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/addons.xml.sha256</checksum><datadir zip="true">https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/</datadir><hashes>sha256</hashes></dir></extension><extension point="xbmc.addon.metadata"><summary lang="pl_PL">Repozytorium dodatków Hades online</summary><summary lang="en_GB">Hades add-ons repository (HTTPS)</summary><platform>all</platform></extension></addon></addons>
+</addon><addon id="repository.hades" name="Hades Repository" version="1.3.4" provider-name="Hades community adaptation"><extension point="xbmc.addon.repository" name="Hades Repository"><dir><info compressed="false">https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/addons.xml</info><checksum verify="sha256">https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/addons.xml.sha256</checksum><datadir zip="true">https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/</datadir><hashes>sha256</hashes></dir></extension><extension point="xbmc.addon.metadata"><summary lang="pl_PL">Repozytorium dodatków Hades online</summary><summary lang="en_GB">Hades add-ons repository (HTTPS)</summary><platform>all</platform></extension></addon></addons>
