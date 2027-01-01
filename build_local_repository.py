@@ -3,9 +3,9 @@ from pathlib import Path, PurePosixPath
 import argparse, hashlib, re, zipfile, xml.etree.ElementTree as ET
 
 ID = "repository.hades"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 BASE = "special://home/addons/repository.hades/packages/"
-def build(paths, target):
+def build(paths, target, lock=None):
     index = ET.Element("addons")
     manifest = ET.Element("addon", {"id": ID, "name": "Hades Repository (offline)", "version": VERSION, "provider-name": "Hades Local"})
     extension = ET.SubElement(manifest, "extension", {"point": "xbmc.addon.repository", "name": "Hades Repository"})
@@ -35,6 +35,8 @@ def build(paths, target):
             out.write(path, dest)
             with path.open("rb") as f:
                 out.writestr(dest + ".sha256", hashlib.file_digest(f, "sha256").hexdigest())
+        if lock is not None:
+            out.write(lock, f"{ID}/dependencies.lock.json")
         data = ET.tostring(index, encoding="utf-8", xml_declaration=True)
         out.writestr(f"{ID}/addon.xml", ET.tostring(manifest, encoding="utf-8", xml_declaration=True))
         out.writestr(f"{ID}/packages/addons.xml", data)
@@ -47,5 +49,6 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("target", type=Path)
     p.add_argument("packages", nargs="+", type=Path)
+    p.add_argument("--lock", type=Path)
     a=p.parse_args()
-    print("Repository:", ", ".join(sorted(build(a.packages, a.target))))
+    print("Repository:", ", ".join(sorted(build(a.packages, a.target, a.lock))))
