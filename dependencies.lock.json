@@ -409,10 +409,10 @@
       "bytes": 69626
     },
     "script.module.metadatautils": {
-      "version": "1.30.6",
-      "minimum": "1.30.0",
+      "version": "1.30.7",
+      "minimum": "1.30.7",
       "source": "latts",
-      "url": "https://holybid.com/kodi/lattsrepo/master/piers/script.module.metadatautils/script.module.metadatautils-1.30.6.zip",
+      "url": "https://holybid.com/kodi/lattsrepo/master/piers/script.module.metadatautils/script.module.metadatautils-1.30.7.zip",
       "requires": [
         [
           "xbmc.python",
@@ -449,8 +449,8 @@
       ],
       "license": "Apache 2.0",
       "upstream_source": "https://github.com/kodi-community-addons/script.module.metadatautils",
-      "sha256": "b7671cd93b9fe0fec9d08b3754fd6b64192ecbe165913cc4bb920c5db7fe41f3",
-      "bytes": 3583888
+      "sha256": "4c67f072c5850d1d359d24311e80c3edb482ebbe09fd79c1f9fea2a378422eff",
+      "bytes": 3586375
     },
     "script.module.musicbrainz": {
       "version": "0.7.0",
@@ -799,6 +799,26 @@
       "upstream_source": null,
       "sha256": "3595716e44fafca511304e72c733a7bf46b5831699bb50f1b5c35fa56f911bb1",
       "bytes": 393728
+    },
+    "script.metadata.editor": {
+      "version": "3.0.3",
+      "minimum": "3.0.3",
+      "source": "latts",
+      "url": "https://holybid.com/kodi/lattsrepo/master/piers/script.metadata.editor/script.metadata.editor-3.0.3.zip",
+      "requires": [
+        [
+          "xbmc.python",
+          "3.0.0"
+        ],
+        [
+          "script.module.requests",
+          "2.9.1"
+        ]
+      ],
+      "license": "GPL-2.0-only",
+      "upstream_source": "https://github.com/sualfred/script.metadata.editor",
+      "sha256": "da6bbaabfdbcb041abfe31ab5cf2310605cbb3748f1a3f7961cfedceddc0954d",
+      "bytes": 352863
     }
   },
   "builtins": {
