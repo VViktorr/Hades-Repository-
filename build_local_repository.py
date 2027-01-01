@@ -3,7 +3,7 @@ from pathlib import Path, PurePosixPath
 import argparse, hashlib, re, zipfile, xml.etree.ElementTree as ET
 
 ID = "repository.hades"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 BASE = "special://home/addons/repository.hades/packages/"
 def build(paths, target):
     index = ET.Element("addons")

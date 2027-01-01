@@ -1,652 +1,177 @@
 diff --git a/HADES.md b/HADES.md
 new file mode 100644
-index 0000000..52e6448
+index 0000000..843ef0b
 --- /dev/null
 +++ b/HADES.md
-@@ -0,0 +1,9 @@
-+# Aeon MQ 9 Piers Mod – Hades
-+Personal adaptation of the user-provided 1.4.5 ZIP for LibreELEC Hades 3.0.1 and Kodi 22. Original author/provider MarcosQui. Original license, credits, dependencies and skin ID preserved. The original assets, including optional sounds and melodies, are unchanged in the user’s private ZIP; the source patch contains no media files.
+@@ -0,0 +1,3 @@
++# skin.aeonmq9.piers.mod – Hades
 +
-+## OSD
-+Open video OSD. From play/pause press Up to reach the original seek slider, then Up again to focus the Hades strip. Left/right moves between buttons; Down returns to the seek slider. Mouse clicks work normally. The strip respects the native 3840x2160 coordinate system and uses the skin’s own focus textures. Existing playback and audio controls are retained. The OSD settings submenu (1204) contains visibility switches for Hades and optional PPI.
-+
-+Native DV output, upscaler, Hades player info, analyzer, mini info, optional PPI, restore picture, switch display (when available), resend signal. Status shows the settled video/audio formats, output signal and mode. No new services or keymaps.
-+
-+Install from ZIP; disable upstream automatic updates if preserving this modified version. Back up the original settings. Static validation only; test controller focus and individual actions on Hades.
++Native OSD integration for Hades 3.0.1. One Hades button opens the built-in player information; Aeon also shows the direct Dolby Vision button when a choice is available. The original OSD buttons, playback navigation and keymaps are retained. No service or separate custom panel. Source and licenses unchanged. Requires live testing on Hades.
 diff --git a/addon.xml b/addon.xml
-index bd5e35e..7171b3b 100644
+index bd5e35e..2a114f5 100644
 --- a/addon.xml
 +++ b/addon.xml
 @@ -1,5 +1,5 @@
  <?xml version="1.0" encoding="UTF-8"?>
 -<addon id="skin.aeonmq9.piers.mod" version="1.4.5" name="Aeon MQ 9 - Piers Mod" provider-name="MarcosQui">
-+<addon id="skin.aeonmq9.piers.mod" version="1.4.5+hades.1" name="Aeon MQ 9 - Piers Mod – Hades" provider-name="MarcosQui">
++<addon id="skin.aeonmq9.piers.mod" version="1.4.5+hades.2" name="Aeon MQ 9 - Piers Mod – Hades" provider-name="MarcosQui">
  	<requires>
  		<import addon="xbmc.gui" version="5.18.0"/>
  		<import addon="script.artwork.helper" version="0.9.2"/>
-diff --git a/language/resource.language.de_de/strings.po b/language/resource.language.de_de/strings.po
-index a22638a..478649d 100644
---- a/language/resource.language.de_de/strings.po
-+++ b/language/resource.language.de_de/strings.po
-@@ -4278,3 +4278,47 @@ msgstr " Im Kino"
- msgctxt "#31998"
- msgid "Up coming movies"
- msgstr "Bald erscheinende Filme "
-+
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "DV-Ausgabe"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Upscaler"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Player-Info"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analyse"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini-Info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Zurücksetzen"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Anzeige"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Signal erneut"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Hades-Leiste anzeigen"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "PPI-Taste anzeigen"
-diff --git a/language/resource.language.en_au/strings.po b/language/resource.language.en_au/strings.po
-index cb69b8b..37831f4 100644
---- a/language/resource.language.en_au/strings.po
-+++ b/language/resource.language.en_au/strings.po
-@@ -4242,3 +4242,47 @@ msgstr "In cinemas"
- msgctxt "#31998"
- msgid "Up coming movies"
- msgstr "Up coming movies"
-+
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "DV output"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Upscaler"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Player info"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analyzer"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Restore"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Display"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Resend signal"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Show Hades controls"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "Show optional PPI button"
-diff --git a/language/resource.language.en_ca/strings.po b/language/resource.language.en_ca/strings.po
-index b7209cd..13d047d 100644
---- a/language/resource.language.en_ca/strings.po
-+++ b/language/resource.language.en_ca/strings.po
-@@ -4242,3 +4242,47 @@ msgstr "In cinemas"
- msgctxt "#31998"
- msgid "Up coming movies"
- msgstr "Up coming movies"
-+
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "DV output"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Upscaler"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Player info"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analyzer"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Restore"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Display"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Resend signal"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Show Hades controls"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "Show optional PPI button"
-diff --git a/language/resource.language.en_gb/strings.po b/language/resource.language.en_gb/strings.po
-index 9dd03d9..8cadaab 100644
---- a/language/resource.language.en_gb/strings.po
-+++ b/language/resource.language.en_gb/strings.po
-@@ -6239,4 +6239,47 @@ msgstr "OPEN WEATHER"
- 
- msgctxt "#41500"
- msgid "HIDE POP-UP WEATHER ALERT"
--msgstr "HIDE POP-UP WEATHER ALERT"
-\ No newline at end of file
-+msgstr "HIDE POP-UP WEATHER ALERT"
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "DV output"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Upscaler"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Player info"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analyzer"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Restore"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Display"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Resend signal"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Show Hades controls"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "Show optional PPI button"
-diff --git a/language/resource.language.en_sl/strings.po b/language/resource.language.en_sl/strings.po
-index 3450270..fa24766 100644
---- a/language/resource.language.en_sl/strings.po
-+++ b/language/resource.language.en_sl/strings.po
-@@ -4242,3 +4242,47 @@ msgstr "In cinemas"
- msgctxt "#31998"
- msgid "Up coming movies"
- msgstr "Up coming movies"
-+
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "DV output"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Upscaler"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Player info"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analyzer"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Restore"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Display"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Resend signal"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Show Hades controls"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "Show optional PPI button"
-diff --git a/language/resource.language.en_us/strings.po b/language/resource.language.en_us/strings.po
-index 9dd03d9..8cadaab 100644
---- a/language/resource.language.en_us/strings.po
-+++ b/language/resource.language.en_us/strings.po
-@@ -6239,4 +6239,47 @@ msgstr "OPEN WEATHER"
- 
- msgctxt "#41500"
- msgid "HIDE POP-UP WEATHER ALERT"
--msgstr "HIDE POP-UP WEATHER ALERT"
-\ No newline at end of file
-+msgstr "HIDE POP-UP WEATHER ALERT"
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "DV output"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Upscaler"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Player info"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analyzer"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Restore"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Display"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Resend signal"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Show Hades controls"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "Show optional PPI button"
-diff --git a/language/resource.language.pl_pl/strings.po b/language/resource.language.pl_pl/strings.po
-index 00b8ad3..08e0d8e 100644
---- a/language/resource.language.pl_pl/strings.po
-+++ b/language/resource.language.pl_pl/strings.po
-@@ -4225,3 +4225,47 @@ msgstr "W kinach"
- msgctxt "#31998"
- msgid "Up coming movies"
- msgstr "Nadchodzące filmy"
-+
-+msgctxt "#41501"
-+msgid "DV output"
-+msgstr "Wyjście DV"
-+
-+msgctxt "#41502"
-+msgid "Upscaler"
-+msgstr "Skalowanie"
-+
-+msgctxt "#41503"
-+msgid "Player info"
-+msgstr "Informacje"
-+
-+msgctxt "#41504"
-+msgid "Analyzer"
-+msgstr "Analizator"
-+
-+msgctxt "#41505"
-+msgid "Mini info"
-+msgstr "Mini-info"
-+
-+msgctxt "#41506"
-+msgid "PPI"
-+msgstr "PPI"
-+
-+msgctxt "#41507"
-+msgid "Restore"
-+msgstr "Przywróć"
-+
-+msgctxt "#41508"
-+msgid "Display"
-+msgstr "Ekran"
-+
-+msgctxt "#41509"
-+msgid "Resend signal"
-+msgstr "Ponów sygnał"
-+
-+msgctxt "#41510"
-+msgid "Show Hades controls"
-+msgstr "Pokaż pasek Hades"
-+
-+msgctxt "#41511"
-+msgid "Show optional PPI button"
-+msgstr "Pokaż przycisk PPI"
-diff --git a/xml/Includes.xml b/xml/Includes.xml
-index 14910b9..4884f92 100644
---- a/xml/Includes.xml
-+++ b/xml/Includes.xml
-@@ -3,6 +3,7 @@
- 	<include file="defaults.xml" />
- 	<include file="Animations.xml" />	
- 	<include file="Variables.xml" />
-+	<include file="Includes_HadesOSD.xml" />
- 	<include file="VariablesMainMenu.xml" />
- 	<include file="MainMenu.xml" />
- 	<include file="TopMenu.xml" />
-@@ -22552,8 +22553,9 @@
- 				<top>1848</top>
- 				<width>1942</width>
- 				<height>24</height>
--				<onup>Action(Close)</onup>
--				<onup>1100</onup>
-+				<onup condition="$EXP[HadesOSDControlsVisible]">28701</onup>
-+				<onup condition="!$EXP[HadesOSDControlsVisible]">Action(Close)</onup>
-+				<onup condition="!$EXP[HadesOSDControlsVisible]">1100</onup>
- 				<ondown condition="Player.HasVideo">1100</ondown>
- 				<ondown condition="Player.HasAudio">2100</ondown>
- 				<action>seek</action>
-diff --git a/xml/Includes_HadesOSD.xml b/xml/Includes_HadesOSD.xml
+diff --git a/media/hades_native_dv.png b/media/hades_native_dv.png
 new file mode 100644
-index 0000000..ea25cb8
---- /dev/null
-+++ b/xml/Includes_HadesOSD.xml
-@@ -0,0 +1,191 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<includes>
-+    <!-- Hades playback properties are passive: no polling service, no keymap. -->
-+    <expression name="HadesOSDSupported">Window.IsActive(videoosd) + Player.HasVideo + !String.IsEmpty(Window(Home).Property(hades.play.state)) + !VideoPlayer.HasMenu</expression>
-+    <expression name="HadesOSDControlsVisible">$EXP[HadesOSDSupported] + !Skin.HasSetting(hades.osd.hide)</expression>
-+    <variable name="HadesOSDSignal">
-+        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv)">Dolby Vision</value>
-+        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),pq)">HDR10</value>
-+        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hdr10plus)">HDR10+</value>
-+        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hlg)">HLG</value>
-+        <value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
-+        <value>$INFO[Window(Home).Property(hades.out.hdrtype)]</value>
-+    </variable>
-+    <include name="HadesOSDQuickControls">
-+        <control type="group">
-+            <left>220</left>
-+            <top>400</top>
-+            <width>3400</width>
-+            <height>224</height>
-+            <visible>$EXP[HadesOSDControlsVisible]</visible>
-+            <animation effect="fade" start="0" end="100" time="150">Visible</animation>
-+            <control type="image">
-+                <width>3400</width>
-+                <height>224</height>
-+                <texture>white80.png</texture>
-+                <colordiffuse>FF111111</colordiffuse>
-+            </control>
-+            <control type="label">
-+                <left>48</left>
-+                <top>20</top>
-+                <width>3304</width>
-+                <height>72</height>
-+                <font>font_plot_small</font>
-+                <textcolor>FFFFFFFF</textcolor>
-+                <visible>String.IsEqual(Window(Home).Property(hades.play.state),ready)</visible>
-+                <label>Hades$INFO[Window(Home).Property(hades.sum.vbadge),  •  ,]$INFO[Window(Home).Property(hades.sum.abadge),  •  ,]$VAR[HadesOSDSignal,  →  ,]$INFO[Window(Home).Property(hades.out.mode),  •  ,]</label>
-+            </control>
-+            <control type="grouplist" id="28700">
-+                <left>40</left>
-+                <top>100</top>
-+                <width>3320</width>
-+                <height>108</height>
-+                <orientation>horizontal</orientation>
-+                <align>center</align>
-+                <itemgap>16</itemgap>
-+                <onleft>28700</onleft>
-+                <onright>28700</onright>
-+                <onup>noop</onup>
-+                <ondown>888</ondown>
-+                <onback>Dialog.Close(videoosd)</onback>
-+                <control type="button" id="28701">
-+                    <description>Dolby Vision output</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41501]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>PlayerControl(HadesDVOutput)</onclick>
-+                </control>
-+                <control type="button" id="28702">
-+                    <description>Upscaler</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41502]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>PlayerControl(HadesUpscaler)</onclick>
-+                </control>
-+                <control type="button" id="28703">
-+                    <description>Hades player info</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41503]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>ActivateWindow(hadesplayerinfo)</onclick>
-+                </control>
-+                <control type="button" id="28704">
-+                    <description>Analyzer</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41504]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>PlayerControl(HadesScopes)</onclick>
-+                </control>
-+                <control type="button" id="28705">
-+                    <description>Mini information</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41505]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>PlayerControl(HadesMiniLine)</onclick>
-+                </control>
-+                <control type="button" id="28706">
-+                    <description>PPI</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41506]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>RunScript(script.hades.ppi.window)</onclick>
-+                    <visible>System.AddonIsEnabled(script.hades.ppi.window) + !Skin.HasSetting(hades.osd.hideppi)</visible>
-+                </control>
-+                <control type="button" id="28707">
-+                    <description>Restore picture</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41507]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>PlayerControl(HadesRestorePicture)</onclick>
-+                </control>
-+                <control type="button" id="28708">
-+                    <description>Switch display</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41508]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>Action(switchdisplay)</onclick>
-+                    <visible>System.CanSwitchDisplay</visible>
-+                </control>
-+                <control type="button" id="28709">
-+                    <description>Resend signal</description>
-+                    <width>352</width>
-+                    <height>104</height>
-+                    <font>font_plot_small</font>
-+                    <align>center</align>
-+                    <aligny>center</aligny>
-+                    <label>$ADDON[skin.aeonmq9.piers.mod 41509]</label>
-+                    <textcolor>FFFFFFFF</textcolor>
-+                    <texturefocus colordiffuse="$INFO[Skin.String(texture_highlight_color)]">dialogs_button.png</texturefocus>
-+                    <texturenofocus colordiffuse="$INFO[Skin.String(texture_base_color)]">dialogs_button.png</texturenofocus>
-+                    <focusedcolor>FFFFFFFF</focusedcolor>
-+                    <onclick>Dialog.Close(videoosd)</onclick>
-+                    <onclick>Action(resendsignal)</onclick>
-+                </control>
-+            </control>
-+        </control>
-+    </include>
-+</includes>
+index 0000000000000000000000000000000000000000..64a0ea4bf86550e6e8086b543f1dc3e4f6a07e02
+GIT binary patch
+literal 2415
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/media/hades_native_info.png b/media/hades_native_info.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b41f9006881e9faf79ce53be70541c067ea26e4
+GIT binary patch
+literal 1368
+zcmV-e1*iInP)<h;3K|Lk000e1NJLTq003YB003YJ1^@s6;+S_h000FaNkl<Zc%1E>
+z%Z?jG6o$WJXBZ$CX_6rE3cLWY0VNVi5D}UsJ65m<iA`1z5E3gk2qbt2L_o7(1&R=P
+z1h#BZE=ZXHGUKs-7FC6Nj3;ro+g&y8^GQ})-R<hr=dZ4NAA{pKj^j9v<2a7vIF8d7
+ztj)wEwVGb3n3;0ha0E$1NvCq#(It{L+Q@KiKLKZeL7Qn7h5$3OhyU%624*&CnqXrA
+zqWWfL6G_*ASAlncr<<mE0+<jo*d5?D@Qs<>lQcB5agzia2_Pxu@&WKI@Me>A)_@1V
+z+h(>SX~WD$brYy9K+5^?a|^f*j0unDFmBfwBRmNcV1sb)+f7BNB|vokApY(<g7Zhw
+z5JhA9P#KR2nJtz5Vk$zd;;60wgIMN&PbhYh^Q-Jt3|l9R;OKKR`zMv{Wi$JwjtC12
+zkP?-275I^(Ip2W$z!$)mz`>&Fo*+`a_Y&|vaEWmL1K^PG<lhEf113!?<zq?hUP+%z
+znn*f`TS>Yv>G@VKSU8eCiuXQ>ewawwm-Jjb-d+<wB_`>tq(9<?t0H_Dk3SPdTIbKH
+zxZRR;Z^jpgl5Rv_%ofe92yjl)ZoKF?ZXZfIpA2m6q6L$jE9ukdgM;{yq?^@qo<x&g
+z>ud!pU{u`rNH;v1v#(YIq^)6tUgZ2aEbYH_9=ACWxB!{ywAcE$N;*d!Qi4653Q$@_
+zU4lKG2@rGJ8Rl2m0`|IeNGbNLTmVTHZ{!T{8*rBC@I~700xtl&mGgUHPnSiI0b9Vc
+z$Jo(zQ?>|ux*j?n5pvmVj;lS9u`c#>EkK&cVP>1FBbVJC?+0YY1;~sGkQo;sGcG`8
+zT!75D0GTOi4NscVG-;(nFe&{aCXq@KAWdtodH_rSl5+LFk5GyL25c!TaZf`6tGt#7
+zgK*iOg4_Zm2c(h7F30E7aCFs<&dDu6!U#FCca$Ok<XKhS`y!}Hc4y?EBmw*h$V_%;
+z<e(G*M0l?tM=L0+@VNy@Q-FKKNpQOD2h2{&cTR2r5(54-v%fpLpmaz9@3WO606=>2
+zxvM9jz4iM`P?7*LGf7(MinWx!Ry^XjC_WsW85bZkE<k2nfXui6nQ;L!;{s$R$Li>`
+zBDs{+(OK>3`u%_l#~iyrp7#T?+p}^3D!tlAzztw?&T0Gc_{!hgD$SnGo&Yo32R`fS
+zdQYMhd%Av2_1FQhCgHx8r38DreoeKA#ZZY7?D1x3W?X>Gv?V}ah0GEyWnR3Xf0i}m
+zq!DND{+e@WrSXCcI9>TZCPd18QPPmIX4qCj3h)v82bbgSsvl4P??;beA&12&ydj};
+z@-uLSsnVOkCuVjD7`GZLtvteu1!f~juK=$TGGP+n0Qf0>Z#Q&jB~IFVnnnmr0qZ2`
+zrlj+&UbIjoU6phv2I)JDJ{U{78<*HG95t~{+|YFHMc{WrjD-};It^ky0KR4#H?)X}
+z@0LiBa$g3n#eM0%_X#Dz$MG{*w2x6Ya&8LVdYuruxEjPe1uyLjDf6WOwmZOEga(Ng
+z9Ybmoyt^vGEvCV&hw+rdx@n#;1{^K(Hwn()j(({X-ll2z`i)o-y#f4CF{p^uW*txs
+zXR`xrGp(R&RldvofkP7E3h)7;Y@7{jz0TYPz9O^$$7=Xb8cR(&s1hYy(na81;HhQO
+zES%~;X#8qsdvGKQSNFvJK`%*hq?bvfwQ09#NMBk(6GDjkKGb)P<2a7vIF92uj^j8^
+aOZ*E|nNcmhHFUfH0000<MNUMnLSTZqc5^}i
+
+literal 0
+HcmV?d00001
+
+diff --git a/xml/Variables.xml b/xml/Variables.xml
+index 4902f8e..a7cbc45 100644
+--- a/xml/Variables.xml
++++ b/xml/Variables.xml
+@@ -6652,6 +6652,8 @@
+ 		<value>fffffaf0</value>
+ 	</variable>	
+ 	<variable name="osd_video_buttons_label">
++        <value condition="Control.HasFocus(28701)">Hades</value>
++        <value condition="Control.HasFocus(28702)">Hades - Dolby Vision</value>
+ 		<value condition="Control.HasFocus(1101)">$LOCALIZE[31754] -</value>		
+ 		<value condition="Control.HasFocus(1102)">$LOCALIZE[31754] +</value>	
+ 		<value condition="Control.HasFocus(1103)">$LOCALIZE[31755]</value>
 diff --git a/xml/VideoOSD.xml b/xml/VideoOSD.xml
-index 7af1a2c..86c5755 100644
+index 7af1a2c..e41134c 100644
 --- a/xml/VideoOSD.xml
 +++ b/xml/VideoOSD.xml
-@@ -368,6 +368,24 @@
- 					<param name="selected" value="!Skin.HasSetting(video_media_info_discart_off)" />
+@@ -563,9 +563,9 @@
+ 				<left>2564</left>
+ 				<top>1930</top>
+ 				<height>120</height>
+-				<width>3740</width>
++				<width>1208</width>
+ 				<onleft>1100</onleft>
+-				<itemgap>70</itemgap>
++				<itemgap>35</itemgap>
+ 				<orientation>horizontal</orientation>
+ 				<include content="osd_controls">				
+ 					<param name="type" value="button" />
+@@ -640,6 +640,35 @@
+ 					<param name="enable" value="!VideoPlayer.Content(LiveTV)" />
  					<param name="visible" value="true" />
  				</include>
-+				<include content="dialogs_context_radiobutton">
-+					<param name="id" value="9412" />
-+					<param name="label" value="$ADDON[skin.aeonmq9.piers.mod 41510]" />
-+					<param name="width" value="1362" />
-+					<param name="onclick" value="Skin.ToggleSetting(hades.osd.hide)" />
-+					<param name="radioposx" value="1130" />
-+					<param name="selected" value="!Skin.HasSetting(hades.osd.hide)" />
-+					<param name="visible" value="$EXP[HadesOSDSupported]" />
-+				</include>
-+				<include content="dialogs_context_radiobutton">
-+					<param name="id" value="9413" />
-+					<param name="label" value="$ADDON[skin.aeonmq9.piers.mod 41511]" />
-+					<param name="width" value="1362" />
-+					<param name="onclick" value="Skin.ToggleSetting(hades.osd.hideppi)" />
-+					<param name="radioposx" value="1130" />
-+					<param name="selected" value="!Skin.HasSetting(hades.osd.hideppi)" />
-+					<param name="visible" value="$EXP[HadesOSDSupported]" />
-+				</include>
- 				<include content="dialogs_context_autoclose_button">
- 					<param name="id" value="9409" />
- 					<param name="type" value="Video" />
-@@ -658,6 +676,7 @@
- 				<label>$VAR[osd_video_buttons_label]</label>
- 			</control>
- 		</control>
-+		<include>HadesOSDQuickControls</include>
- 		<include content="pause_label">	
- 			<param name="top" value="640" />
- 		</include>
++                <!-- Hades: follows the original native OSD controls and their focus animations. -->
++                <include content="osd_controls">
++                    <param name="type" value="button" />
++                    <param name="id" value="28701" />
++                    <param name="onup" value="noop" />
++                    <param name="ondown" value="Action(Close)" />
++                    <param name="action" value="Dialog.Close(videoosd)" />
++                    <param name="action2" value="ActivateWindow(hadesplayerinfo)" />
++                    <param name="size" value="120" />
++                    <param name="texture" value="hades_native_info.png" />
++                    <param name="fade" value="false" />
++                    <param name="enable" value="true" />
++                    <param name="visible" value="Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))]" />
++                </include>
++
++                <!-- Hades: follows the original native OSD controls and their focus animations. -->
++                <include content="osd_controls">
++                    <param name="type" value="button" />
++                    <param name="id" value="28702" />
++                    <param name="onup" value="noop" />
++                    <param name="ondown" value="Action(Close)" />
++                    <param name="action" value="Dialog.Close(videoosd)" />
++                    <param name="action2" value="PlayerControl(HadesDVOutput)" />
++                    <param name="size" value="120" />
++                    <param name="texture" value="hades_native_dv.png" />
++                    <param name="fade" value="false" />
++                    <param name="enable" value="true" />
++                    <param name="visible" value="Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))] + !String.IsEmpty(Player.Process(videodvoutputchoice))" />
++                </include>
+ 			</control>			
+ 			<control type="label">
+ 				<left>100</left>

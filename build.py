@@ -14,9 +14,9 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 SKINS = {
-    "icu": ("skin.arctic.zephyr.icu", "1.0.80+final", "1.0.80+final.hades.1", "arctic-icu.patch"),
-    "martian": ("skin.arctic.zephyr.martian", "4.1.13", "4.1.13+hades.1", "arctic-martian.patch"),
-    "aeon": ("skin.aeonmq9.piers.mod", "1.4.5", "1.4.5+hades.1", "aeon-mq9.patch"),
+    "icu": ("skin.arctic.zephyr.icu", "1.0.80+final", "1.0.80+final.hades.2", "arctic-icu.patch"),
+    "martian": ("skin.arctic.zephyr.martian", "4.1.13", "4.1.13+hades.2", "arctic-martian.patch"),
+    "aeon": ("skin.aeonmq9.piers.mod", "1.4.5", "1.4.5+hades.2", "aeon-mq9.patch"),
 }
 
 def package(variant, archive, out):

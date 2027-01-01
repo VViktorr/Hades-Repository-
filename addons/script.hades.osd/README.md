@@ -1,11 +1,9 @@
-# Hades Universal OSD 1.0.0 (LibreELEC Hades 3.0.1 / Kodi 22)
+# Hades Native OSD Installer 1.1.0
 
-Default: automatic non-modal Kodi notification once after VideoOSD becomes the foreground window, showing settled Hades playback data. Opening full controls is explicit: run the program add-on, or use Settings > Configure optional Y/F9 shortcut. The shortcut is opt-in, checks existing user VideoOSD mappings, changes **only** Y and F9 in that window, and is reversible. No startup map writes, physical input access, event interception, or global keymaps.
+This replaces the previous overlay implementation. No service registration, polling, automatic dialogs or keymap installation. Native Kodi Python API does not expose a reliable supported hook for inserting a focusable button in arbitrary skins. This add-on edits exact, verified versions of user-installed skins only:
 
-Optional full panel mode opens a separate modal window automatically once per OSD opening; it owns focus until closed. The Close button is initially selected, and Back closes only the overlay. This mode is not the default because Kodi cannot guarantee simultaneous focus in two modal dialogs. The notification stays up for the configured seconds even if OSD closes earlier; no panel is auto-reopened on nested dialogs. Nothing is injected into native skin controls.
+- Arctic Zephyr ICU 1.0.80+final
+- Arctic Zephyr Martian 4.1.13
+- Aeon MQ9 Piers Mod 1.4.5
 
-Native Hades commands only; PPI is optional and appears when installed. Display switch appears when supported. Uses two custom layout positions. Compatible in principle with arbitrary skins via WindowXMLDialog fallback, but tested statically/mocked only. Use unmodified skins with the addon to avoid duplicate controls.
-
-The attached native Hades Pad 2.3.6 and Pad Trace 1.0.2 retain their existing code. Trace may record private log paths/metadata; enable only when diagnosing.
-
-References: https://github.com/hadesdevls/LibreELEC-Hades/blob/main/docs/skins.md
+Open the program add-on with playback stopped, confirm install, and reload the skin. Original bytes are backed up in add-on data. Restore refuses to overwrite a skin updated or changed outside this installer. Hades.2 ZIPs already have the buttons and do not require this tool. For previous hades.1 builds, install the new skin ZIP instead. Unknown skin/version/file hashes are refused; built-in read-only skins are never edited. To remove an optional Y/F9 shortcut installed by 1.0.0, use the explicit cleanup menu. Restart Kodi after upgrading from 1.0.0 to stop any old service still running.

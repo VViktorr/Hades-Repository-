@@ -1,82 +1,69 @@
-"""One independent modal panel, opened explicitly (or via opt-in auto-panel)."""
+"""Explicit, idle-only installer for tested skin file versions."""
+import json
+from pathlib import Path
 import sys
-import time
 import xbmc
+import xbmcaddon
 import xbmcgui
-from common import ADDON_ID, BUSY, addon, busy_active, enabled_actions, notify, osd_foreground, status, supported, tr
+import xbmcvfs
+from native_patch import apply, restore, plan
 
-class Panel(xbmcgui.WindowXMLDialog):
-    chosen = None
-    ids = ()
-    def onInit(self):
-        self.available = {a[0]: a for a in enabled_actions()}
-        self.getControl(10).setLabel(status())
-        self.getControl(11).setLabel(tr(32024))
-        self.getControl(112).setLabel(tr(32021))
-        for cid in range(101, 112):
-            ctl = self.getControl(cid)
-            if cid in self.available:
-                ctl.setLabel(tr(self.available[cid][1]))
-            else:
-                ctl.setVisible(False)
-        self.ids = tuple(sorted(self.available)) + (112,)
-        # Linear navigation between visible actions; vertical jumps respect disabled controls.
-        for i, cid in enumerate(self.ids):
-            ctl = self.getControl(cid)
-            ctl.setNavigation(self.getControl(self.ids[max(0, i-6)]),
-                              self.getControl(self.ids[min(len(self.ids)-1, i+6)]),
-                              self.getControl(self.ids[(i-1)%len(self.ids)]),
-                              self.getControl(self.ids[(i+1)%len(self.ids)]))
-        self.setFocusId(112)  # safe initial focus: Close, not a graphics switch.
-
-    def onClick(self, controlId):
-        if controlId == 112:
-            self.close()
-        elif controlId in self.available:
-            if controlId == 111 and not xbmcgui.Dialog().yesno("Hades", tr(32023)):
-                return
-            self.chosen = self.available[controlId]
-            self.close()
-
-    def onAction(self, action):
-        # Back/PreviousMenu close only this dialog; don't synthesize any controller event.
-        if action.getId() in (9, 10, 92):
-            self.close()
-
-def run():
-    if "shortcut" in sys.argv[1:]:
-        from shortcut import configure
-        configure()
+ADDON='script.hades.osd'
+TITLE='Hades Native OSD'
+LEGACY=b'''<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hades Universal OSD: optional, explicitly installed shortcut. -->
+<keymap><VideoOSD>
+  <joystick profile="game.controller.default"><y>RunScript(script.hades.osd)</y></joystick>
+  <keyboard><f9>RunScript(script.hades.osd)</f9></keyboard>
+</VideoOSD></keymap>
+'''
+def main():
+    if len(sys.argv)>1 and sys.argv[1]=='auto': return  # Ignore legacy service invocation during upgrade.
+    dialog=xbmcgui.Dialog()
+    if xbmc.Player().isPlaying():
+        dialog.ok(TITLE,'Zatrzymaj odtwarzanie przed zmianą skóry. / Stop playback before editing the skin.')
         return
-    if not supported():
-        notify(tr(32022))
-        return
-    if "auto" in sys.argv[1:] and not osd_foreground():
-        return
-    home = xbmcgui.Window(10000)
-    # A time-bounded guard recovers from interrupted script invocations.
-    token = str(time.time())
-    existing = home.getProperty(BUSY)
-    if busy_active(existing):
-        return
-    home.setProperty(BUSY, token)
-    panel = None
-    chosen = None
+    a=xbmcaddon.Addon(ADDON)
+    own=Path(xbmcvfs.translatePath(a.getAddonInfo('path')))
+    profile=Path(xbmcvfs.translatePath(a.getAddonInfo('profile')))
+    sid=xbmc.getSkinDir()
+    options=['Dodaj przycisk Hades / Install button','Przywróć oryginalną skórę / Restore','Usuń stary skrót Y/F9 (tylko własny) / Remove old shortcut']
+    choice=dialog.select(TITLE,options)
+    if choice<0: return
     try:
-        suffix = "bottom" if addon().getSetting("position") == "1" else "top"
-        panel = Panel("HadesUniversal-" + suffix + ".xml", addon().getAddonInfo("path"), "default", "1080i")
-        panel.doModal()
-        chosen = panel.chosen
-    finally:
-        if panel:
-            del panel
-        if home.getProperty(BUSY) == token:
-            home.clearProperty(BUSY)
-    if chosen and supported() and any(a[0] == chosen[0] for a in enabled_actions()):
-        # Close only VideoOSD, never another Kodi dialog or the video.
-        # Native Hades functions run against fullscreen video after the menu closes.
-        xbmc.executebuiltin("Dialog.Close(videoosd)", True)
-        xbmc.executebuiltin(chosen[2])
-
-if __name__ == "__main__":
-    run()
+        if xbmc.Player().isPlaying(): raise ValueError('Stop playback first.')
+        if choice==2:
+            p=Path(xbmcvfs.translatePath('special://profile/keymaps/zz_hades_universal_osd.xml'))
+            if p.is_symlink() or not p.is_file() or p.read_bytes()!=LEGACY:
+                dialog.ok(TITLE,'Brak własnego, niezmienionego skrótu. / No exact legacy shortcut.');return
+            if dialog.yesno(TITLE,'Usunąć wyłącznie stary skrót Hades Y/F9? / Remove only the legacy Hades shortcut?'):
+                if p.read_bytes()!=LEGACY: raise ValueError('Shortcut changed')
+                p.unlink(); xbmc.executebuiltin('Action(ReloadKeymaps)',True)
+            return
+        adapters=json.loads((own/'resources/adapters.json').read_text(encoding='utf-8'))
+        adapter=adapters.get(sid)
+        if not adapter:
+            dialog.ok(TITLE,'Ta skóra nie ma zweryfikowanego adaptera. Nic nie zmieniono. / No verified adapter for this skin.');return
+        skin=xbmcaddon.Addon(sid)
+        root=Path(xbmcvfs.translatePath(skin.getAddonInfo('path'))).resolve()
+        home=Path(xbmcvfs.translatePath('special://home/addons')).resolve()
+        if root.parent!=home:
+            raise ValueError('Only writable user-installed skins are supported; system skins are untouched.')
+        backup=profile/(sid+'.json')
+        if choice==1:
+            if not backup.is_file(): raise ValueError('No backup for this skin.')
+            if not dialog.yesno(TITLE,'Przywrócić oryginalne pliki tej skóry? / Restore original files?'): return
+            restore(root,backup)
+        else:
+            if skin.getAddonInfo('version')!=adapter['version']:
+                raise ValueError('Unsupported version. Use the Hades .2 skin ZIP or a supported upstream version.')
+            plan(root,adapter)
+            if not dialog.yesno(TITLE,'Dodać natywny przycisk do OSD tej skóry? Zostanie utworzona kopia zapasowa. / Install native OSD button with backup?'): return
+            if xbmc.Player().isPlaying(): raise ValueError('Stop playback first.')
+            apply(root,adapter,backup)
+        dialog.ok(TITLE,'Gotowe. Skóra zostanie przeładowana. / Done. The skin will reload.')
+        xbmc.executebuiltin('ReloadSkin()')
+    except Exception as exc:
+        xbmc.log(TITLE+': '+str(exc),xbmc.LOGERROR)
+        dialog.ok(TITLE,str(exc)+'\nNieznane pliki nie są nadpisywane. / Unknown files are not overwritten.')
+if __name__=='__main__': main()

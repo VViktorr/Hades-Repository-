@@ -1,56 +1,41 @@
-# Hades Repository – dodatki i skóry Kodi
+# Hades Repository – Kodi / LibreELEC Hades
 
-Wspólne repozytorium prywatnych integracji dla LibreELEC Hades 3.0.1 / Kodi 22.
+Personal private repository for Hades 3.0.1 / Kodi 22.
 
-| Skóra | Wersja bazowa | Poprawka |
+## Native OSD (.hades.2)
+
+The previous separate strip has been removed. The Hades button is part of the existing native OSD grouplist and uses that skin's own focus navigation. It opens the native Hades player information (which contains the available Hades settings and controls). Aeon also has a native DV output button when Player.Process(videodvoutputchoice) is nonempty. Both Arctic skins have one compact H button in each OSD variant (normal/new short/new wide/side). Their audio and video label widths shrink by 24 pixels each to fit; the side list spacing is reduced. Aeon's right group spacing is reduced to accommodate two buttons. No custom overlay, service, polling or new keymaps.
+
+| Skin | Upstream | Hades |
 | --- | --- | --- |
-| Arctic: Zephyr ICU | 1.0.80+final | patches/arctic-icu.patch |
-| Arctic: Zephyr Martian | 4.1.13 | patches/arctic-martian.patch |
-| Aeon MQ9 Piers Mod | 1.4.5 | patches/aeon-mq9.patch |
+| Arctic Zephyr ICU | 1.0.80+final | 1.0.80+final.hades.2 |
+| Arctic Zephyr Martian | 4.1.13 | 4.1.13+hades.2 |
+| Aeon MQ9 Piers Mod | 1.4.5 | 1.4.5+hades.2 |
 
-Wszystkie trzy poprawki dodają natywny pasek Hades w OSD: Dolby Vision, skalowanie, informacje, analizator, mini-info, opcjonalne PPI, przywracanie obrazu, przełączanie ekranu i ponawianie sygnału. Nie zmieniają mapowania pada i zachowują identyfikatory oraz zależności oryginalnych skór.
+The Hades source/API reference: https://github.com/hadesdevls/LibreELEC-Hades/blob/main/docs/skins.md
 
-Repo przechowuje poprawki źródłowe skór, nie kompletne archiwa skór ani ich grafiki i muzykę. Dodatki Hades i mały instalator repozytorium są dostępne jako ZIP. Pełne paczki zostały przygotowane oddzielnie. Aby skonfigurować instalację z Internetu w Kodi, trzeba opublikować gotowe ZIP-y na dostępnym serwerze oraz wygenerować indeks. GitHub pozostaje prywatny. Dostępny jest osobny instalator offline.
+## Hades Native OSD Installer 1.1.0
 
-## Licencje i pochodzenie
+Replaces Hades Universal OSD 1.0.0. This program add-on installs native controls into the original three verified skin versions, on explicit confirmation, with a byte-for-byte backup and restore. Kodi Python has no supported generic injection into arbitrary existing skin OSD. Unknown or modified file hashes, old Hades .1 builds and system/read-only skins are refused. Install the new skin ZIP to update .1. Already patched .2 skins do not need the installer. Restart Kodi after updating the old add-on; if its optional Y/F9 mapping was installed, the installer contains an explicit cleanup option for its exact legacy file only.
 
-- ICU: https://git.glaser.icu/ICU83/skin.arctic.zephyr.icu — CC BY-NC-SA 3.0, bazowy commit edff7185b46c21748bc414ee335b5d5dcb246e08.
-- Martian: https://github.com/martian89/skin.arctic.zephyr.martian/tree/v4.1.13 — CC BY-NC-SA 3.0, kolory Arctic Fuse 2 CC BY-NC-SA 4.0, bazowy commit c7cf0cb7a0b5b58d6be790fc452f03609205014c.
-- Aeon MQ9: dostarczone archiwum 1.4.5, MarcosQui; oryginalne licencje zachowane przy budowie ze źródła. Nie publikujemy dostarczonych plików muzycznych.
-- Natywne API: https://github.com/hadesdevls/LibreELEC-Hades/blob/main/docs/skins.md
+## Hades Repository 1.2.0 offline
 
-Wersje nieoficjalne. Testy statyczne ukończone; testy na działającym Hadesie nadal wymagane.
+Install repository/repository.hades-1.2.0.zip via Kodi > Add-ons > Install from ZIP, followed by Install from repository > Hades Repository (offline). Contains Native OSD 1.1.0, Hades Pad 2.3.6 and Hades Pad Trace 1.0.2. Full variant contains three modified skins as well and is delivered privately. Install only one repository variant. No automatic online updates; dependencies of skins may need other Kodi repositories.
 
-## Budowanie
+## Building
 
-Wymaga Python 3 i Git. Pobierz oryginalne wersje skór (Aeon z dostarczonego archiwum), a następnie uruchom:
+Use Python 3 and Git. Supply the original archives (no upstream music is published on GitHub).
 
-```bash
-python build.py build icu /path/to/icu-source.zip
-python build.py build martian /path/to/martian-source.zip
-python build.py build aeon /path/to/skin.aeonmq9.piers.mod-1.4.5.zip
-```
+    python build.py build icu /path/to/icu-source.zip
+    python build.py build martian /path/to/martian-source.zip
+    python build.py build aeon /path/to/skin.aeonmq9.piers.mod-1.4.5.zip
 
-Skrypt sprawdza identyfikator i wersję bazową oraz poprawność zastosowania patcha. Oryginalne zasoby i licencje zachowuje w paczce lokalnej. Nie pobiera ani nie uruchamia skryptów źródłowych.
+    python build_local_repository.py repository.hades-1.2.0-full.zip packages/*.zip dist/*.zip
 
-## Repozytorium dodatków Kodi
+Patches contain only the XML/metadata changes and original generated small icons. Keep upstream licenses/credits. To regenerate adapters with build_native.py place pristine unpacked skin directories in skins/icu, skins/martian, skins/aeon. Requires Pillow. It creates local integration fixtures; run python -m unittest discover -s tests -v. Tests check exact patch application, restore, refusal of modified files and presence of native buttons. Real Hades/pad rendering and repository install must still be verified.
 
-Po zbudowaniu ZIP-ów przygotuj pusty katalog do publikacji. Podaj rzeczywisty adres HTTP(S) serwera, z którego Kodi będzie pobierał dodatki:
+## Sources and licenses
 
-```bash
-python build.py repository dist/*.zip --out webrepo --base-url https://YOUR-HOST/path/
-```
-
-Generator tworzy addons.xml, addons.xml.md5, katalogi z paczkami o nazwach zgodnych z addon.xml oraz repository.hades/repository.hades-1.0.0.zip. Opublikuj zawartość webrepo na swoim serwerze i zainstaluj ZIP repository.hades w Kodi. Sama instalacja tego ZIP bez dostępnego serwera nie wystarczy. Repo nie zmienia widoczności GitHub ani nie uruchamia automatyzacji z prawem zapisu.
-
-Na Hadesie nadal trzeba potwierdzić działanie OSD, nawigację oraz funkcje grafiki. Instalatory utrzymują oryginalne ID, więc nie instaluj ich równocześnie z pierwotną wersją tej samej skóry; wyłącz automatyczną aktualizację z oryginalnego repozytorium.
-
-## Hades Repository 1.1.0 – instalacja offline
-
-Zainstaluj `repository/repository.hades-1.1.0.zip` przez Kodi → Dodatki → Zainstaluj z pliku ZIP, następnie z repozytorium Hades Repository (offline). Zawiera Hades Universal OSD 1.0.0, Hades Pad 2.3.6 oraz Hades Pad Trace 1.0.2. Pełny wariant zawiera także trzy zmodyfikowane skóry, zbudowane lokalnie z oryginalnych plików. Wybierz tylko jeden wariant.
-
-```bash
-python build_local_repository.py repository.hades-1.1.0-full.zip packages/*.zip /path/to/icu-hades.zip /path/to/martian-hades.zip /path/to/aeon-hades.zip
-```
-
-Universal OSD domyślnie pokazuje powiadomienie przy otwarciu standardowego VideoOSD bez zabierania fokusu. W ustawieniach dodatku można włączyć automatyczny pełny panel (modalny, przejmuje fokus do zamknięcia) albo otwierać go ręcznie. Opcjonalny skrót Y/F9 w VideoOSD wymaga zgody, może zastąpić istniejące domyślne mapowanie i można go usunąć. Nie ma automatycznych zmian mapowań. Ze skórami z własnymi przełącznikami Hades zalecane jest wyłączenie automatycznego panelu, by uniknąć dublowania. PPI jest opcjonalną integracją z osobno zainstalowanym dodatkiem. Brak automatycznej aktualizacji online. Wymagane testy na urządzeniu Hades.
+- ICU: https://git.glaser.icu/ICU83/skin.arctic.zephyr.icu — CC BY-NC-SA 3.0, upstream commit edff7185b46c21748bc414ee335b5d5dcb246e08.
+- Martian: https://github.com/martian89/skin.arctic.zephyr.martian/tree/v4.1.13 — CC BY-NC-SA 3.0, colours Arctic Fuse 2 CC BY-NC-SA 4.0, upstream c7cf0cb7a0b5b58d6be790fc452f03609205014c.
+- Aeon MQ9: user-provided 1.4.5 archive, MarcosQui; original assets and licenses preserved in private ZIP.
