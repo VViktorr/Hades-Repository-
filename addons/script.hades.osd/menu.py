@@ -11,7 +11,7 @@ def fallback(name):
 def available():
     return xbmc.getCondVisibility(VIDEO) and (xbmc.getCondVisibility(API) or xbmc.getCondVisibility(STATE) or fallback('DialogHadesPlayerInfo.xml') or fallback('DialogHadesFilm.xml'))
 
-def run():
+def run(focus_id=None):
     if not available():
         xbmcgui.Dialog().notification('Hades','Funkcje Hades wymagają odtwarzania filmu w Hades / Play a video in Hades')
         return
@@ -24,7 +24,9 @@ def run():
     if home.getProperty(guard):return
     home.setProperty(guard,'1')
     osd=xbmc.getCondVisibility('Window.IsVisible(videoosd)')
-    focus=next((cid for cid in (28701,28702) if xbmc.getCondVisibility('Control.HasFocus(%d)'%cid)),None) if osd else None
+    ids=[28701,28702]
+    if focus_id and str(focus_id).isdigit() and 0<int(focus_id)<1000000:ids.insert(0,int(focus_id))
+    focus=next((cid for cid in ids if xbmc.getCondVisibility('Control.HasFocus(%d)'%cid)),None) if osd else None
     selected=False
     def invoke(action):
         nonlocal selected

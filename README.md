@@ -14,9 +14,13 @@ One native Hades control is at the right end of the video OSD. Arctic standard a
 
 Hades Native OSD 1.2.1 updates the exact existing .2/.3 and original skin OSD files while video is stopped, with backup and restore, without downloading the full skin again. Start from Programs and select Install or update menu; reload the skin. Matching XML is supported even when the skin version differs. Unknown XML is refused only for installation. While video plays, RunScript(script.hades.osd,menu) or a direct add-on launch opens the universal feature menu without any adapter. New full private skin ZIPs require 1.2.1. The original PPI Window remains unchanged.
 
-## Hades Repository 1.3.7 online (HTTPS)
+## Native OSD 1.2.2 – Piers adaptive layouts
 
-Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.7.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
+New adaptive engine finds native video OSD settings groups and static settings lists; known skin-specific adapters cover Amber standard/compact/ultra, Arctic Zephyr Mod, Xperience1080, Copacetic and writable Estuary. It retains all previous exact ICU/Martian/MQ9 adapters, avoids duplicate Hades buttons, and restores focus on cancellation. Select active skin or another installed skin from Programs. The scan lists compatible installed skins before changing files. All modifications need confirmation and a backup; system read-only skins and unrecognized structures are untouched. No keymaps or separate panel. All skins can invoke the menu during playback through RunScript(script.hades.osd,menu). Tests use 17 upstream layout snapshots (not every exact current Piers version) and previous exact adapters; actual device rendering remains untested. The existing private Aeon full setup embeds Native OSD 1.2.1; update that addon to 1.2.2 after installation.
+
+## Hades Repository 1.3.8 online (HTTPS)
+
+Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.8.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
 
 The repository index, addon archives and SHA-256 sidecars are served directly from the public GitHub raw endpoint.
 The index contains 44 add-ons (all previous dependencies and Hades utilities) plus the repository itself, for a total of 45.

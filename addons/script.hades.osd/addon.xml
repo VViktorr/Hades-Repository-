@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.hades.osd" name="Hades Native OSD" version="1.2.1" provider-name="Hades Local">
+<addon id="script.hades.osd" name="Hades Native OSD" version="1.2.2" provider-name="Hades Local">
   <requires><import addon="xbmc.python" version="3.0.0"/></requires>
   <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pl_PL">Natywne menu funkcji Hades w OSD</summary>
     <summary lang="en_GB">Native Hades OSD function menu</summary>
-    <description lang="pl_PL">Dodaje przycisk do istniejącego OSD obsługiwanej skóry, po potwierdzeniu i z kopią zapasową. Bez usługi w tle, nakładek i mapowań pada.</description>
-    <description lang="en_GB">Adds native OSD buttons to supported skin versions, with confirmation and rollback. No background service, overlays or controller interception.</description>
+    <description lang="pl_PL">Dodaje przycisk do istniejącego OSD zgodnej skóry (także wykrywanie natywnych list OSD), po potwierdzeniu i z kopią zapasową. Bez usługi w tle, nakładek i mapowań pada.</description>
+    <description lang="en_GB">Adds native OSD buttons to supported skin versions and compatible native OSD layouts, with confirmation and rollback. No background service, overlays or controller interception.</description>
     <platform>all</platform>
   </extension>
 </addon>
