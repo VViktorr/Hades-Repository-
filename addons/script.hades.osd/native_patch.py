@@ -52,8 +52,9 @@ def plan(root, adapter):
         result.append((name,old,data))
     for name,encoded in adapter['assets'].items():
         p=safe_path(root,name); old=read(p)
-        if old is not None: raise ValueError('Existing asset: '+name)
-        result.append((name,None,base64.b64decode(encoded,validate=True)))
+        data=base64.b64decode(encoded,validate=True)
+        if old is not None and old!=data: raise ValueError('Existing incompatible asset: '+name)
+        if old is None: result.append((name,None,data))
     return result
 
 def backup_record(root, items):

@@ -4,23 +4,23 @@ Public HTTPS distribution repository for Hades 3.0.1 / Kodi 22.
 
 ## Native OSD menu (January 1, 2027)
 
-One native Hades control is at the right end of the video OSD. Arctic text layouts use their native font and focus style; side layouts and Aeon use their native monochrome icon style. It opens a standard selection dialog, with Hades player information, statistics, picture settings, scopes, mini line, QR sharing, optional PPI Window, and detected 3.1 film/episode features. No extra keymaps or background service.
+One native Hades control is at the right end of the video OSD. Arctic standard and wide layouts use a 132px fixed label without an inherited width; short and side layouts and Aeon use a native monochrome icon. Native group focus navigation and cancellation return to the original OSD control. It opens a standard selection dialog, with Hades player information, statistics, picture settings, scopes, mini line, QR sharing, optional PPI Window, and detected 3.1 film/episode features. No extra keymaps or background service.
 
 | Skin | Upstream | Hades |
 | --- | --- | --- |
-| Arctic Zephyr ICU | 1.0.80+final | 1.0.80+final.hades.4 |
-| Arctic Zephyr Martian | 4.1.13 | 4.1.13+hades.4 |
-| Aeon MQ9 Piers Mod | 1.4.5 | 1.4.5+hades.3 |
+| Arctic Zephyr ICU | 1.0.80+final | 1.0.80+final.hades.5 |
+| Arctic Zephyr Martian | 4.1.13 | 4.1.13+hades.5 |
+| Aeon MQ9 Piers Mod | 1.4.5 | 1.4.5+hades.4 |
 
-Hades Native OSD 1.2.0 updates the exact existing .2/.3 and original skin OSD files while video is stopped, with backup and restore, without downloading the full skin again. Start from Programs and select Install or update menu; reload the skin. Modified or unknown XML is refused. New full private skin ZIPs require 1.2.0. The original PPI Window remains unchanged.
+Hades Native OSD 1.2.1 updates the exact existing .2/.3 and original skin OSD files while video is stopped, with backup and restore, without downloading the full skin again. Start from Programs and select Install or update menu; reload the skin. Matching XML is supported even when the skin version differs. Unknown XML is refused only for installation. While video plays, RunScript(script.hades.osd,menu) or a direct add-on launch opens the universal feature menu without any adapter. New full private skin ZIPs require 1.2.1. The original PPI Window remains unchanged.
 
-## Hades Repository 1.3.4 online (HTTPS)
+## Hades Repository 1.3.5 online (HTTPS)
 
-Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.4.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
+Install [the small repository ZIP](https://raw.githubusercontent.com/VViktorr/Hades-Repository-/main/online/repository.hades/repository.hades-1.3.5.zip) once in Kodi via Add-ons > Install from ZIP, then Install from repository > Hades Repository. Existing repository.hades installations can be upgraded with this ZIP. No local HTTP server, GitHub token or public Pages configuration is required.
 
 The repository index, addon archives and SHA-256 sidecars are served directly from the public GitHub raw endpoint.
-The index contains 41 add-ons (all previous dependencies and Hades utilities) plus the repository itself, for a total of 42.
-The three full modified skin ZIPs remain available privately; install them separately. Their dependencies are now available online.
+The index contains 42 add-ons (all previous dependencies and Hades utilities) plus the repository itself, for a total of 43.
+The three full modified skin ZIPs remain available privately; install them separately. Their dependencies are available online. Install Hades – Aeon MQ9 Dependencies 1.0.0 from the repository to resolve all required Aeon add-ons, including Artwork Helper 0.9.2, Skin Helper Service and Native OSD, in one Kodi transaction. The platform-specific Pillow (script.module.pil) is supplied by Kodi/Hades and is not redistributed.
 Aeon MQ9 Hades source patch and build instructions: https://github.com/VViktorr/AeonMq9-Hades.
 The Arctic adaptations remain in the project patches. No original soundtrack audio is published publicly.
 Hades PPI Window remains the unmodified author's v1.5.0 release.

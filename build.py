@@ -14,9 +14,9 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 SKINS = {
-    "icu": ("skin.arctic.zephyr.icu", "1.0.80+final", "1.0.80+final.hades.4", "arctic-icu.patch"),
-    "martian": ("skin.arctic.zephyr.martian", "4.1.13", "4.1.13+hades.4", "arctic-martian.patch"),
-    "aeon": ("skin.aeonmq9.piers.mod", "1.4.5", "1.4.5+hades.3", "aeon-mq9.patch"),
+    "icu": ("skin.arctic.zephyr.icu", "1.0.80+final", "1.0.80+final.hades.5", "arctic-icu.patch"),
+    "martian": ("skin.arctic.zephyr.martian", "4.1.13", "4.1.13+hades.5", "arctic-martian.patch"),
+    "aeon": ("skin.aeonmq9.piers.mod", "1.4.5", "1.4.5+hades.4", "aeon-mq9.patch"),
 }
 
 def package(variant, archive, out):
@@ -56,6 +56,9 @@ def package(variant, archive, out):
         menu = HERE / "patches" / f"{variant}-menu.patch"
         subprocess.run(["git", "apply", "--check", str(menu)], cwd=root, check=True)
         subprocess.run(["git", "apply", str(menu)], cwd=root, check=True)
+        fix = HERE / "patches" / f"{variant}-menu-fix.patch"
+        subprocess.run(["git", "apply", "--check", str(fix)], cwd=root, check=True)
+        subprocess.run(["git", "apply", str(fix)], cwd=root, check=True)
         addon = ET.parse(root / "addon.xml").getroot()
         if (addon.get("id"), addon.get("version")) != (aid, version):
             raise ValueError("Unexpected addon metadata after patch")

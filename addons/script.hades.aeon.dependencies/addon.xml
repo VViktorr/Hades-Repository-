@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addon id="script.hades.aeon.dependencies" name="Hades – Aeon MQ9 Dependencies" version="1.0.0" provider-name="Hades Local">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+    <import addon="script.artwork.helper" version="0.9.2" />
+    <import addon="script.dmd61.discart" version="1.2.0" />
+    <import addon="script.dmd61.setassign" version="1.1.1" />
+    <import addon="script.embuary.helper" version="2.0.8" />
+    <import addon="script.grab.fanart" version="0.16.03" />
+    <import addon="script.image.resource.select" version="3.0.2" />
+    <import addon="script.libraryeditor" version="3.0.0" />
+    <import addon="script.metacritic.votes" version="1.0.0" />
+    <import addon="script.skin.helper.colorpicker" version="2.0.3" />
+    <import addon="script.skin.helper.service" version="1.20.1" />
+    <import addon="script.hades.osd" version="1.2.1" />
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pl_PL">Instalator wszystkich obowiązkowych zależności Aeon MQ9 Hades</summary>
+    <summary lang="en_GB">Install all required Aeon MQ9 Hades dependencies</summary>
+    <description lang="pl_PL">Wymaga aktywnego Hades Repository. Kodi pobiera zależności automatycznie podczas instalacji. Nie zmienia skóry ani mapowania pada.</description>
+    <platform>all</platform>
+  </extension>
+</addon>

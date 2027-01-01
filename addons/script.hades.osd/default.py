@@ -19,7 +19,8 @@ LEGACY=b'''<?xml version="1.0" encoding="UTF-8"?>
 '''
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='auto': return  # Ignore legacy service invocation during upgrade.
-    if len(sys.argv)>1 and sys.argv[1]=='menu':
+    arg=sys.argv[1] if len(sys.argv)>1 else ''
+    if arg in ('menu','open') or (not arg and xbmc.getCondVisibility('Player.HasVideo')):
         from menu import run
         run(); return
     dialog=xbmcgui.Dialog()
@@ -46,15 +47,16 @@ def main():
         adapters=json.loads((own/'resources/adapters.json').read_text(encoding='utf-8'))
         adapter=adapters.get(sid)
         if not adapter:
-            dialog.ok(TITLE,'Ta skóra nie ma zweryfikowanego adaptera. Nic nie zmieniono. / No verified adapter for this skin.');return
+            dialog.ok(TITLE,'Brak adaptera przycisku dla '+sid+'. Menu podczas odtwarzania: RunScript(script.hades.osd,menu). Nie zmieniono plików.');return
         skin=xbmcaddon.Addon(sid)
         root=Path(xbmcvfs.translatePath(skin.getAddonInfo('path'))).resolve()
         home=Path(xbmcvfs.translatePath('special://home/addons')).resolve()
         if root.parent!=home:
             raise ValueError('Only writable user-installed skins are supported; system skins are untouched.')
-        backup=profile/(sid+'.menu-1.2.json')
+        backup=profile/(sid+'.menu-1.2.1.json')
         legacy_backup=profile/(sid+'.json')
         if choice==1:
+            if not backup.is_file(): backup=profile/(sid+'.menu-1.2.json')
             if not backup.is_file(): backup=legacy_backup
             if not backup.is_file(): raise ValueError('No backup for this skin.')
             if not dialog.yesno(TITLE,'Przywrócić oryginalne pliki tej skóry? / Restore original files?'): return
@@ -63,14 +65,13 @@ def main():
             from native_patch import digest, read, safe_path
             version=skin.getAddonInfo('version')
             candidates=adapter if isinstance(adapter,list) else [adapter]
-            if any(all(digest(read(safe_path(root,p)))==v['after'] for p,v in candidate['files'].items()) for candidate in candidates):
+            if any(all(digest(read(safe_path(root,p)))==v['after'] for p,v in candidate['files'].items()) and all(read(safe_path(root,p))==__import__('base64').b64decode(b) for p,b in candidate['assets'].items()) for candidate in candidates):
                 dialog.ok(TITLE,'Nowe menu Hades jest już zainstalowane. / New Hades menu is already installed.'); return
             for candidate in candidates:
-                if candidate['version']!=version: continue
                 try: plan(root,candidate)
                 except ValueError: continue
                 adapter=candidate; break
-            else: raise ValueError('Unsupported skin version or modified OSD. Use a verified Hades ZIP.')
+            else: raise ValueError('Nieznane pliki OSD: '+sid+' '+version+'. Menu nadal dostępne podczas filmu; użyj zgodnego ZIP skóry.')
             if not dialog.yesno(TITLE,'Dodać natywny przycisk do OSD tej skóry? Zostanie utworzona kopia zapasowa. / Install native OSD button with backup?'): return
             if xbmc.Player().isPlaying(): raise ValueError('Stop playback first.')
             apply(root,adapter,backup)

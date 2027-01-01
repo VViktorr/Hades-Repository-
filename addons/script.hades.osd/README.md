@@ -1,7 +1,7 @@
-# Hades Native OSD 1.2.0
+# Hades Native OSD 1.2.1
 
-A native right-hand Hades control opens the active skin's standard selection dialog. It provides Hades player information, playback statistics, picture settings, scopes, mini line, QR sharing, optional PPI Window and supported 3.1 film/episode features. No background service or new controller mapping.
+A native right-hand control opens a standard selection dialog, with only features available in Hades. Fixed-width labels in Arctic standard/wide; monochrome H icon in short/side and Aeon. Focus returns to the OSD button on cancellation. No keymaps or background service.
 
-Already installed Hades .2/.3 Arctic and Aeon skins, and exact original versions: start the add-on from Programs **while no video is playing**, select Install or update menu, confirm, then reload the skin. Known exact OSD files only; changed file hashes are refused. Restore reverses the latest patch first. The legacy Y/F9 cleanup removes only the exact old add-on keymap, on confirmation. New full skin ZIPs require 1.2.0.
+The playback menu does not depend on skin ID. RunScript(script.hades.osd,menu) or a direct launch during video playback opens it. For supported ICU, Martian and Aeon files, start the add-on while idle to install/update the button with a rollback backup. Exact XML matches supported even when version differs; unknown files never overwritten. Restore reverses the most recent local installation before earlier backups.
 
-The original Hades PPI Window by frodo19 is not modified: the native menu launches it when enabled.
+PPI Window is optional; the original addon is unchanged. Check Dolby Vision choice, scopes setting, film fallback and episode property before offering related controls.

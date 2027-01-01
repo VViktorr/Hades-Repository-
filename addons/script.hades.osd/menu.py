@@ -3,12 +3,18 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-SUPPORT='Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))]'
+VIDEO='Player.HasVideo + !VideoPlayer.HasMenu'
+API='String.IsEqual(Window(Home).Property(hades.info.api),1)'
+STATE='!String.IsEmpty(Window(Home).Property(hades.play.state))'
+def fallback(name):
+    return xbmcvfs.exists('special://xbmc/system/hades/overlays/'+name)
 def available():
-    return xbmc.getCondVisibility(SUPPORT)
+    return xbmc.getCondVisibility(VIDEO) and (xbmc.getCondVisibility(API) or xbmc.getCondVisibility(STATE) or fallback('DialogHadesPlayerInfo.xml') or fallback('DialogHadesFilm.xml'))
 
 def run():
-    if not available(): return
+    if not available():
+        xbmcgui.Dialog().notification('Hades','Funkcje Hades wymagają odtwarzania filmu w Hades / Play a video in Hades')
+        return
     pl=xbmc.getLanguage(xbmc.ISO_639_1).lower().startswith('pl')
     def tr(p,e):return p if pl else e
     def choose(title,options):
@@ -18,6 +24,7 @@ def run():
     if home.getProperty(guard):return
     home.setProperty(guard,'1')
     osd=xbmc.getCondVisibility('Window.IsVisible(videoosd)')
+    focus=next((cid for cid in (28701,28702) if xbmc.getCondVisibility('Control.HasFocus(%d)'%cid)),None) if osd else None
     selected=False
     def invoke(action):
         nonlocal selected
@@ -39,7 +46,7 @@ def run():
         if xbmc.getCondVisibility('System.AddonIsEnabled(script.hades.ppi.window)'):
             rows.insert(1,(tr('Hades PPI – panel rozszerzony','Hades PPI – extended panel'),'RunScript(script.hades.ppi.window)'))
         # 3.1 supplies this fallback window; do not offer undocumented actions on 3.0.
-        film=xbmcvfs.exists('special://xbmc/system/hades/overlays/DialogHadesFilm.xml')
+        film=fallback('DialogHadesFilm.xml')
         if film:rows.insert(2,(tr('Ustawienia filmu – obraz, dźwięk, napisy','Film settings – picture, audio, subtitles'),'film'))
         if home.getProperty('hades.episodes'):
             rows.append((tr('Odcinki serialu','Series episodes'),'ActivateWindow(hadesepisodes)'))
@@ -55,16 +62,19 @@ def run():
                       (tr('Przywróć ustawienia obrazu','Restore picture'),'PlayerControl(HadesRestorePicture)')]
             sub(tr('Hades – obraz','Hades – picture'),items)
         elif action=='scopes':
-            sub(tr('Hades – analizator','Hades – analyzer'),[
-                (tr('Otwórz analizator','Open analyzer'),'PlayerControl(HadesScopesOpen)'),
-                (tr('Rozkład światła','Light distribution'),'PlayerControl(HadesScopesLight)'),
-                (tr('Przebieg luminancji','Luma waveform'),'PlayerControl(HadesScopesLuma)'),
-                ('RGB','PlayerControl(HadesScopesRGB)'),
-                (tr('RGB – osobno','RGB parade'),'PlayerControl(HadesScopesParade)'),
-                (tr('Przestrzeń barw','Colour space'),'PlayerControl(HadesScopesColours)'),
-                (tr('Analiza całego filmu','Whole-film analysis'),'PlayerControl(HadesScopesFilm)'),
-                (tr('Wszystkie wykresy','All scopes'),'PlayerControl(HadesScopesAll)'),
-                (tr('Zamknij analizator','Close analyzer'),'PlayerControl(HadesScopesClose)')])
+            items=[(tr('Otwórz analizator','Open analyzer'),'PlayerControl(HadesScopes)')]
+            if xbmc.getCondVisibility('System.GetBool(videoplayer.hadesscopes)'):
+                items += [
+                    (tr('Rozkład światła','Light distribution'),'PlayerControl(HadesScopesLight)'),
+                    (tr('Przebieg luminancji','Luma waveform'),'PlayerControl(HadesScopesLuma)'),
+                    ('RGB','PlayerControl(HadesScopesRGB)'),
+                    (tr('RGB – osobno','RGB parade'),'PlayerControl(HadesScopesParade)'),
+                    (tr('Przestrzeń barw','Colour space'),'PlayerControl(HadesScopesColours)'),
+                    (tr('Analiza całego filmu','Whole-film analysis'),'PlayerControl(HadesScopesFilm)'),
+                    (tr('Wszystkie wykresy','All scopes'),'PlayerControl(HadesScopesAll)')]
+                if film:items.append((tr('Analiza dźwięku','Sound analysis'),'PlayerControl(HadesScopesSound)'))
+                items.append((tr('Zamknij analizator','Close analyzer'),'PlayerControl(HadesScopesClose)'))
+            sub(tr('Hades – analizator','Hades – analyzer'),items)
         elif action=='film':
             sub(tr('Hades – film','Hades – film'),[(tr('Wszystkie ustawienia','All settings'),'PlayerControl(hadesfilm)'),
                 (tr('Wyjście obrazu','Output'),'PlayerControl(hadesfilm,output)'),
@@ -73,6 +83,13 @@ def run():
                 (tr('Dźwięk','Sound'),'PlayerControl(hadesfilm,sound)'),
                 (tr('Napisy','Subtitles'),'PlayerControl(hadesfilm,subtitles)')])
         else:invoke(action)
+    except Exception as exc:
+        xbmc.log('Hades Native OSD: '+str(exc),xbmc.LOGERROR)
+        # Never route a playback command to the skin installer.
+        xbmcgui.Dialog().notification('Hades',tr('Nie udało się otworzyć menu','Could not open menu'))
     finally:
         home.clearProperty(guard)
-        if osd and not selected and available():xbmc.executebuiltin('ActivateWindow(videoosd)')
+        if osd and not selected and available():
+            xbmc.executebuiltin('ActivateWindow(videoosd)',True)
+            if focus and xbmc.getCondVisibility('Control.IsVisible(%d)'%focus):
+                xbmc.executebuiltin('SetFocus(%d)'%focus)

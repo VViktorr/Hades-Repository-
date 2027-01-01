@@ -1,0 +1,453 @@
+diff --git a/1080i/Includes_OSD.xml b/1080i/Includes_OSD.xml
+index 3492cd2..8878f41 100644
+--- a/1080i/Includes_OSD.xml
++++ b/1080i/Includes_OSD.xml
+@@ -1104,6 +1104,17 @@
+         <width>216</width>
+     </include>
+ 
++    <include name="DefOSDButtonsHadesSized">
++        <aligny>center</aligny>
++        <align>center</align>
++        <height>48</height>
++        <font>Tiny</font>
++        <disabledcolor>$VAR[OSDPanelWhite12]</disabledcolor>
++        <textcolor>$VAR[OSDPanelWhite30]</textcolor>
++        <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++        <texturefocus />
++    </include>
++
+     <include name="DefOSDButtonsNewOSD">
+         <aligny>center</aligny>
+         <align>center</align>
+@@ -1116,6 +1127,17 @@
+         <width>140</width>
+     </include>
+ 
++    <include name="DefOSDButtonsNewOSDHadesSized">
++        <aligny>center</aligny>
++        <align>center</align>
++        <height>48</height>
++        <font>Tiny</font>
++        <disabledcolor>$VAR[OSDPanelWhite12]</disabledcolor>
++        <textcolor>$VAR[OSDPanelWhite30]</textcolor>
++        <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
++        <texturefocus />
++    </include>
++
+     <include name="DefOSDUpDown">
+         <onup condition="String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">SetProperty(osdshowinfo,1,home)</onup>
+         <onup condition="!String.IsEmpty(Window(home).Property(osdshowinfo)) + !Window.IsVisible(MusicOSD.xml)">ClearProperty(osdshowinfo,home)</onup>
+@@ -1138,20 +1160,20 @@
+ 
+     <include name="OSDVideosRight">
+         <control type="button" id="5">
+-            <width>184</width>
++            <width>172</width>
+             <description>3D Mode</description>
+             <align>right</align>
+             <label>31117</label>
+             <onclick>StereoMode</onclick>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <enable>VideoPlayer.IsStereoscopic</enable>
+             <disabledcolor>PanelWhite12</disabledcolor>
+         </control>
+         <control type="button" id="6">
+-            <width>184</width>
++            <width>172</width>
+             <description>BookMarks</description>
+             <align>right</align>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <label>298</label>
+             <onclick>ActivateWindow(125)</onclick>
+         </control></include>
+@@ -1159,26 +1181,26 @@
+ 
+     <include name="OSDPVRRight">
+         <control type="button" id="4">
+-            <width>184</width>
++            <width>172</width>
+             <description>CHANNELS</description>
+             <align>right</align>
+             <label>19019</label>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <onclick>ActivateWindow(pvrosdchannels)</onclick>
+         </control>
+         <control type="button" id="5">
+-            <width>184</width>
++            <width>172</width>
+             <description>EPG</description>
+             <align>right</align>
+             <label>$LOCALIZE[19030] / $LOCALIZE[19031]</label>
+             <onclick>ActivateWindow(pvrchannelguide)</onclick>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+         </control>
+         <control type="button" id="6">
+-            <width>184</width>
++            <width>172</width>
+             <description>TIMELINE</description>
+             <align>right</align>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <label>19032</label>
+             <onclick>Close</onclick>
+             <onclick>ActivateWindow(tvguide,,return)</onclick>
+@@ -1187,11 +1209,11 @@
+ 
+     <include name="OSDDVDMenu">
+         <control type="button" id="4">
+-            <width>184</width>
++            <width>172</width>
+             <description>DVD Menu</description>
+             <label>$LOCALIZE[31116]</label>
+             <align>right</align>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <onclick>PlayerControl(ShowVideoMenu)</onclick>
+             <enable>VideoPlayer.HasMenu</enable>
+             <disabledcolor>White12</disabledcolor>
+@@ -1200,11 +1222,11 @@
+ 
+     <include name="OSDExtraInfoTV">
+         <control type="button" id="4">
+-            <width>184</width>
++            <width>172</width>
+             <description>Info</description>
+             <label>31147</label>
+             <align>right</align>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <onclick>Close</onclick>
+             <onclick condition="!String.IsEmpty(VideoPlayer.TvShowDBID)">RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[VideoPlayer.TvShowDBID],tmdb_type=tv,call_auto=1192)</onclick>
+             <onclick condition="String.IsEmpty(VideoPlayer.TvShowDBID)">RunScript(plugin.video.themoviedb.helper,add_query=$INFO[VideoPlayer.TvShowTitle],tmdb_type=tv,call_auto=1192)</onclick>
+@@ -1214,11 +1236,11 @@
+ 
+     <include name="OSDExtraInfoMOVIES">
+         <control type="button" id="4">
+-            <width>184</width>
++            <width>172</width>
+             <description>Info</description>
+             <label>31147</label>
+             <align>right</align>
+-            <include>DefOSDButtons</include>
++            <include>DefOSDButtonsHadesSized</include>
+             <onclick>Close</onclick>
+             <onclick condition="!String.IsEmpty(VideoPlayer.DBID)">RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[VideoPlayer.DBID],tmdb_type=movie,call_auto=1192)</onclick>
+             <onclick condition="String.IsEmpty(VideoPlayer.DBID)">RunScript(plugin.video.themoviedb.helper,add_query=$INFO[VideoPlayer.Title],tmdb_type=movie,call_auto=1192)</onclick>
+@@ -1228,22 +1250,22 @@
+ 
+     <include name="OSDVideosRightNewOSD">
+         <control type="button" id="5">
+-            <width>108</width>
++            <width>124</width>
+             <description>3D Mode</description>
+             <align>right</align>
+             <label>31117</label>
+             <onclick>StereoMode</onclick>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <enable>VideoPlayer.IsStereoscopic</enable>
+             <disabledcolor>PanelWhite12</disabledcolor>
+             <visible>$EXP[VideoOSDShort]</visible>
+             <include>Animation.OSD.Wide.Short</include>
+         </control>
+         <control type="button" id="6">
+-            <width>108</width>
++            <width>124</width>
+             <description>BookMarks</description>
+             <align>right</align>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <label>298</label>
+             <onclick>ActivateWindow(125)</onclick>
+             <visible>$EXP[VideoOSDShort]</visible>
+@@ -1254,8 +1276,8 @@
+             <align>right</align>
+             <label>31117</label>
+             <onclick>StereoMode</onclick>
+-            <width>168</width>
+-            <include>DefOSDButtonsNewOSD</include>
++            <width>156</width>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <enable>VideoPlayer.IsStereoscopic</enable>
+             <disabledcolor>PanelWhite12</disabledcolor>
+             <visible>$EXP[VideoOSDWide]</visible>
+@@ -1264,8 +1286,8 @@
+         <control type="button" id="260">
+             <description>BookMarks</description>
+             <align>right</align>
+-            <width>168</width>
+-            <include>DefOSDButtonsNewOSD</include>
++            <width>156</width>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <label>298</label>
+             <onclick>ActivateWindow(125)</onclick>
+             <visible>$EXP[VideoOSDWide]</visible>
+@@ -1275,30 +1297,30 @@
+ 
+     <include name="OSDPVRRightNewOSD">
+         <control type="button" id="4">
+-            <width>108</width>
++            <width>124</width>
+             <description>CHANNELS</description>
+             <align>right</align>
+             <label>19019</label>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>ActivateWindow(pvrosdchannels)</onclick>
+             <visible>$EXP[VideoOSDShort]</visible>
+             <include>Animation.OSD.Wide.Short</include>
+         </control>
+         <control type="button" id="5">
+-            <width>108</width>
++            <width>124</width>
+             <description>EPG</description>
+             <align>right</align>
+             <label>$LOCALIZE[19030] / $LOCALIZE[19031]</label>
+             <onclick>ActivateWindow(pvrchannelguide)</onclick>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <visible>$EXP[VideoOSDShort]</visible>
+             <include>Animation.OSD.Wide.Short</include>
+         </control>
+         <control type="button" id="6">
+-            <width>108</width>
++            <width>124</width>
+             <description>TIMELINE</description>
+             <align>right</align>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <label>19032</label>
+             <onclick>Close</onclick>
+             <onclick>ActivateWindow(tvguide,,return)</onclick>
+@@ -1308,9 +1330,9 @@
+         <control type="button" id="240">
+             <description>CHANNELS</description>
+             <align>right</align>
+-            <width>168</width>
++            <width>156</width>
+             <label>19019</label>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>ActivateWindow(pvrosdchannels)</onclick>
+             <visible>$EXP[VideoOSDWide]</visible>
+             <include>Animation.OSD.Wide.Short</include>
+@@ -1318,18 +1340,18 @@
+         <control type="button" id="250">
+             <description>EPG</description>
+             <align>right</align>
+-            <width>168</width>
++            <width>156</width>
+             <label>$LOCALIZE[19030] / $LOCALIZE[19031]</label>
+             <onclick>ActivateWindow(pvrchannelguide)</onclick>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <visible>$EXP[VideoOSDWide]</visible>
+             <include>Animation.OSD.Wide.Short</include>
+         </control>
+         <control type="button" id="260">
+             <description>TIMELINE</description>
+             <align>right</align>
+-            <width>168</width>
+-            <include>DefOSDButtonsNewOSD</include>
++            <width>156</width>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <label>19032</label>
+             <onclick>Close</onclick>
+             <onclick>ActivateWindow(tvguide,,return)</onclick>
+@@ -1340,11 +1362,11 @@
+ 
+     <include name="OSDDVDMenuNewOSD">
+         <control type="button" id="4">
+-            <width>108</width>
++            <width>124</width>
+             <description>DVD Menu</description>
+             <label>$LOCALIZE[31116]</label>
+             <align>right</align>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>PlayerControl(ShowVideoMenu)</onclick>
+             <enable>VideoPlayer.HasMenu</enable>
+             <disabledcolor>White12</disabledcolor>
+@@ -1355,8 +1377,8 @@
+             <description>DVD Menu</description>
+             <label>$LOCALIZE[31116]</label>
+             <align>right</align>
+-            <width>168</width>
+-            <include>DefOSDButtonsNewOSD</include>
++            <width>156</width>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>PlayerControl(ShowVideoMenu)</onclick>
+             <enable>VideoPlayer.HasMenu</enable>
+             <disabledcolor>White12</disabledcolor>
+@@ -1367,11 +1389,11 @@
+ 
+     <include name="OSDExtraInfoTVNewOSD">
+         <control type="button" id="4">
+-            <width>108</width>
++            <width>124</width>
+             <description>Info</description>
+             <label>31147</label>
+             <align>right</align>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>Close</onclick>
+             <onclick condition="!String.IsEmpty(VideoPlayer.TvShowDBID)">RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[VideoPlayer.TvShowDBID],tmdb_type=tv,call_auto=1192)</onclick>
+             <onclick condition="String.IsEmpty(VideoPlayer.TvShowDBID)">RunScript(plugin.video.themoviedb.helper,add_query=$INFO[VideoPlayer.TvShowTitle],tmdb_type=tv,call_auto=1192)</onclick>
+@@ -1383,8 +1405,8 @@
+             <description>Info</description>
+             <label>31147</label>
+             <align>right</align>
+-            <width>168</width>
+-            <include>DefOSDButtonsNewOSD</include>
++            <width>156</width>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>Close</onclick>
+             <onclick condition="!String.IsEmpty(VideoPlayer.TvShowDBID)">RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[VideoPlayer.TvShowDBID],tmdb_type=tv,call_auto=1192)</onclick>
+             <onclick condition="String.IsEmpty(VideoPlayer.TvShowDBID)">RunScript(plugin.video.themoviedb.helper,add_query=$INFO[VideoPlayer.TvShowTitle],tmdb_type=tv,call_auto=1192)</onclick>
+@@ -1396,11 +1418,11 @@
+ 
+     <include name="OSDExtraInfoMOVIESNewOSD">
+         <control type="button" id="4">
+-            <width>108</width>
++            <width>124</width>
+             <description>Info</description>
+             <label>31147</label>
+             <align>right</align>
+-            <include>DefOSDButtonsNewOSD</include>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>Close</onclick>
+             <onclick condition="!String.IsEmpty(VideoPlayer.DBID)">RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[VideoPlayer.DBID],tmdb_type=movie,call_auto=1192)</onclick>
+             <onclick condition="String.IsEmpty(VideoPlayer.DBID)">RunScript(plugin.video.themoviedb.helper,add_query=$INFO[VideoPlayer.Title],tmdb_type=movie,call_auto=1192)</onclick>
+@@ -1412,8 +1434,8 @@
+             <description>Info</description>
+             <label>31147</label>
+             <align>right</align>
+-            <width>168</width>
+-            <include>DefOSDButtonsNewOSD</include>
++            <width>156</width>
++            <include>DefOSDButtonsNewOSDHadesSized</include>
+             <onclick>Close</onclick>
+             <onclick condition="!String.IsEmpty(VideoPlayer.DBID)">RunScript(plugin.video.themoviedb.helper,add_dbid=$INFO[VideoPlayer.DBID],tmdb_type=movie,call_auto=1192)</onclick>
+             <onclick condition="String.IsEmpty(VideoPlayer.DBID)">RunScript(plugin.video.themoviedb.helper,add_query=$INFO[VideoPlayer.Title],tmdb_type=movie,call_auto=1192)</onclick>
+@@ -2558,8 +2580,7 @@
+                 <itemgap>0</itemgap>
+                 <orientation>horizontal</orientation>
+                 <align>left</align>
+-                <onleft condition="Control.IsVisible(28701)">28701</onleft>
+-                <onleft>6</onleft>
++                <onleft>102</onleft>
+                 <onright condition="!PVR.CanRecordPlayingChannel | !VideoPlayer.Content(LiveTV)">12</onright>
+                 <onright condition="PVR.CanRecordPlayingChannel + VideoPlayer.Content(LiveTV)">9003</onright>
+                 <include>DefOSDUpDown</include>
+@@ -2619,13 +2640,14 @@
+                 <include condition="VideoPlayer.Content(livetv)">OSDPVRRight</include>
+                 <control type="button" id="28701">
+                     <description>Hades menu</description>
+-                    <width>96</width>
++                    <width>132</width>
+                     <label>Hades</label>
+-                    <align>right</align>
+-                    <include>DefOSDButtons</include>
++                    <textoffsetx>0</textoffsetx>
++                    <scroll>false</scroll>
++                    <include>DefOSDButtonsHadesSized</include>
+                     <include>DefOSDUpDown</include>
+                     <onclick>RunScript(script.hades.osd,menu)</onclick>
+-                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))] + System.AddonIsEnabled(script.hades.osd)</visible>
++                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + System.AddonIsEnabled(script.hades.osd)</visible>
+                 </control>
+             </control>
+         </control>
+@@ -2693,10 +2715,7 @@
+                 <itemgap>0</itemgap>
+                 <orientation>horizontal</orientation>
+                 <align>left</align>
+-                <onleft condition="Control.IsVisible(28701)">28701</onleft>
+-                <onleft condition="Control.IsVisible(28702)">28702</onleft>
+-                <onleft condition="$EXP[VideoOSDShort]">6</onleft>
+-                <onleft condition="$EXP[VideoOSDWide]">260</onleft>
++                <onleft>102</onleft>
+                 <onright condition="!PVR.CanRecordPlayingChannel | !VideoPlayer.Content(LiveTV)">12</onright>
+                 <onright condition="PVR.CanRecordPlayingChannel + VideoPlayer.Content(LiveTV)">9003</onright>
+                 <include>DefOSDUpDown</include>
+@@ -2810,24 +2829,27 @@
+                 <include condition="VideoPlayer.Content(livetv)">OSDPVRRightNewOSD</include>
+                 <control type="button" id="28701">
+                     <description>Hades menu</description>
+-                    <width>96</width>
+-                    <label>Hades</label>
+-                    <align>right</align>
+-                    <include>DefOSDButtonsNewOSD</include>
++                    <width>48</width>
++                    <height>48</height>
++                    <label/>
++                    <font/>
++                    <texturefocus colordiffuse="$VAR[ColorHighlight]">hades_menu.png</texturefocus>
++                    <texturenofocus colordiffuse="Dark1">hades_menu.png</texturenofocus>
+                     <include>DefOSDUpDown</include>
+                     <onclick>RunScript(script.hades.osd,menu)</onclick>
+-                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))] + System.AddonIsEnabled(script.hades.osd) + $EXP[VideoOSDShort]</visible>
++                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + System.AddonIsEnabled(script.hades.osd) + $EXP[VideoOSDShort]</visible>
+                     <include>Animation.OSD.Wide.Short</include>
+                 </control>
+                 <control type="button" id="28702">
+                     <description>Hades menu</description>
+-                    <width>96</width>
++                    <width>132</width>
+                     <label>Hades</label>
+-                    <align>right</align>
+-                    <include>DefOSDButtonsNewOSD</include>
++                    <textoffsetx>0</textoffsetx>
++                    <scroll>false</scroll>
++                    <include>DefOSDButtonsNewOSDHadesSized</include>
+                     <include>DefOSDUpDown</include>
+                     <onclick>RunScript(script.hades.osd,menu)</onclick>
+-                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))] + System.AddonIsEnabled(script.hades.osd) + $EXP[VideoOSDWide]</visible>
++                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + System.AddonIsEnabled(script.hades.osd) + $EXP[VideoOSDWide]</visible>
+                     <include>Animation.OSD.Wide.Short</include>
+                 </control>
+             </control>
+@@ -2948,7 +2970,7 @@
+                     <texturefocus colordiffuse="$VAR[ColorHighlight]">hades_menu.png</texturefocus>
+                     <texturenofocus colordiffuse="Dark1">hades_menu.png</texturenofocus>
+                     <onclick>RunScript(script.hades.osd,menu)</onclick>
+-                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + [String.IsEqual(Window(Home).Property(hades.info.api),1) | !String.IsEmpty(Window(Home).Property(hades.play.state))] + System.AddonIsEnabled(script.hades.osd)</visible>
++                    <visible>Player.HasVideo + !VideoPlayer.HasMenu + System.AddonIsEnabled(script.hades.osd)</visible>
+                 </control>
+             </control>
+         </control>
+diff --git a/HADES.md b/HADES.md
+index 75483c2..557eb68 100644
+--- a/HADES.md
++++ b/HADES.md
+@@ -1,3 +1,3 @@
+-# Hades native OSD menu
++# Hades Native OSD 1.2.1
+ 
+-One right-hand native control opens the Hades function selection. Requires script.hades.osd 1.2.0. No extra keymaps or background service.
++Native right-hand button. Full text in Arctic standard/wide, compact icon in short/side and Aeon; no keymaps.
+diff --git a/addon.xml b/addon.xml
+index 722fb39..23d7ed8 100644
+--- a/addon.xml
++++ b/addon.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<addon id="skin.arctic.zephyr.icu" version="1.0.80+final.hades.4" name="Arctic: Zephyr ICU – Hades" provider-name="jurialmunkey, beatmasterrs, ICU83">
++<addon id="skin.arctic.zephyr.icu" version="1.0.80+final.hades.5" name="Arctic: Zephyr ICU – Hades" provider-name="jurialmunkey, beatmasterrs, ICU83">
+     <requires>
+         <import addon="xbmc.gui" version="5.18.0"/>
+         <import addon="script.skinshortcuts" version="3.0.4"/>
+@@ -9,7 +9,7 @@
+         <import addon="xbmc.python" version="3.0.0"/>
+         <import addon="plugin.video.themoviedb.helper" version="0.0.1"/>
+         <import addon="script.skin.info.service" version="2.0.3" optional="true"/>
+-        <import addon="script.hades.osd" version="1.2.0"/>
++        <import addon="script.hades.osd" version="1.2.1"/>
+     </requires>
+     <extension point="xbmc.gui.skin" defaultthemename="Textures.xbt" debugging="false" effectslowdown="1">
+         <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i" />
